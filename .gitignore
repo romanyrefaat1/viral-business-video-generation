@@ -1,0 +1,8 @@
+/tests
+/outputs
+/data
+.venv
+
+search-movie-scenes/movies
+search-movie-scenes/data
+/knowledge-base
