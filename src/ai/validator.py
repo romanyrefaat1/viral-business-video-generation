@@ -38,7 +38,7 @@ def run_deterministic_checks(
     loader: KnowledgeLoader,
     blueprint: VideoBlueprint,
 ) -> list[str]:
-    """Fast code-level checks for reference integrity, completeness, and obvious IP reuse."""
+    """Fast code-level checks for reference integrity, structural constraints, and IP reuse."""
     issues: list[str] = []
     index = loader.load_format_index()
     valid_format_ids = {f.format_id for f in index.formats}
@@ -53,22 +53,42 @@ def run_deterministic_checks(
         if pid not in valid_post_ids:
             issues.append(f"Invalid source_post_id in references: '{pid}'")
 
-    # 2. Reasoning completeness check
+    # 2. Structural constraint validation
+    constraints = blueprint.constraints
+    actual_scene_count = len(blueprint.video.scenes)
+
+    if constraints.structure_mode == "single_shot" and actual_scene_count != 1:
+        issues.append(
+            f"Constraint violation: structure_mode is 'single_shot' (1 clip), "
+            f"but video.scenes has {actual_scene_count} scenes. Collapse into 1 single scene."
+        )
+
+    if constraints.exact_clip_count is not None and actual_scene_count != constraints.exact_clip_count:
+        issues.append(
+            f"Constraint violation: exact_clip_count={constraints.exact_clip_count}, "
+            f"but video.scenes has {actual_scene_count} scenes."
+        )
+
+    if blueprint.video.duration_seconds > constraints.max_duration_seconds:
+        issues.append(
+            f"Duration {blueprint.video.duration_seconds}s exceeds max_duration_seconds={constraints.max_duration_seconds}s."
+        )
+
+    # 3. Reasoning completeness check
     for idx, scene in enumerate(blueprint.video.scenes, start=1):
         if len(scene.reasoning.strip()) < 15:
             issues.append(f"Scene {idx} ({scene.timestamp}) lacks sufficient reasoning.")
 
-    # 3. Rights / IP keyword guardrails
+    # 4. Rights / IP keyword guardrails
     full_text = blueprint.model_dump_json().lower()
     banned_phrases = ["zoolander", "valentino", "reuse original footage", "reuse original audio"]
     for phrase in banned_phrases:
         if phrase in full_text:
             issues.append(
-                f"Rights risk: Blueprint mentions restricted reference term '{phrase}'. Must use 100% original footage/audio."
+                f"Rights risk: Blueprint mentions restricted reference term '{phrase}'. Must use original/cleared assets."
             )
 
     return issues
-
 
 def validate_blueprint(
     loader: KnowledgeLoader,

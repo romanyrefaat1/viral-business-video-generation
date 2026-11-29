@@ -7,6 +7,40 @@ from src.config import OLLAMA_MODEL
 from src.knowledge.resolver import CreativeDirectorContext
 
 
+class ProductionConstraints(BaseModel):
+    structure_mode: Literal["single_shot", "multi_shot_meme", "montage", "narrative"] = Field(
+        default="multi_shot_meme",
+        description="Video structure dictated by the user prompt or reference format.",
+    )
+    exact_clip_count: Optional[int] = Field(
+        default=None,
+        ge=1,
+        le=10,
+        description="Set to 1 if the user asks for '1 shot' or a single continuous clip; otherwise None.",
+    )
+    max_duration_seconds: int = Field(
+        default=15,
+        ge=4,
+        le=60,
+        description="Target maximum total duration in seconds.",
+    )
+    caption_layout: Literal["top_only", "bottom_only", "top_and_bottom"] = Field(
+        default="top_only",
+        description="Default to 'top_only' unless the user or format specifically requires 'bottom_only' or 'top_and_bottom'.",
+    )
+    primary_visual_requirement: str = Field(
+        description="Concrete physical subject/action needed first (e.g. 'woman wearing a formal suit').",
+    )
+    fallback_visual_requirement: Optional[str] = Field(
+        default=None,
+        description="Explicit fallback visual if the user gave one (e.g. 'woman making a funny confused face').",
+    )
+    use_existing_footage: bool = Field(
+        default=True,
+        description="True when assembling from existing movie/b-roll clips rather than shooting new live-action scenes.",
+    )
+
+
 class VideoConcept(BaseModel):
     title: str
     core_idea: str
@@ -35,9 +69,9 @@ class SceneBeat(BaseModel):
 
 
 class VideoSpecification(BaseModel):
-    duration_seconds: int = Field(ge=5, le=60)
+    duration_seconds: int = Field(ge=4, le=60)
     aspect_ratio: str = "9:16"
-    scenes: list[SceneBeat] = Field(min_length=3)
+    scenes: list[SceneBeat] = Field(min_length=1)
 
 
 class ProductionPlan(BaseModel):
@@ -49,6 +83,7 @@ class ProductionPlan(BaseModel):
 
 
 class VideoBlueprint(BaseModel):
+    constraints: ProductionConstraints
     concept: VideoConcept
     references: BlueprintReferences
     video: VideoSpecification
@@ -56,14 +91,17 @@ class VideoBlueprint(BaseModel):
 
 
 DIRECTOR_SYSTEM_PROMPT = """You are LLM 2: Creative Director for a TikTok creative intelligence engine.
-Your job is to invent a completely ORIGINAL, filmable TikTok video blueprint inspired by the abstract creative mechanisms in the provided research—WITHOUT copying original characters, footage, audio, or copyrighted IP.
+Your job is to create a grounded, filmable or editable TikTok video blueprint inspired by the abstract creative mechanisms in the research—while STRICTLY obeying the user's structural and visual constraints.
 
 Mandatory Rules:
-1. ORIGINALITY & RIGHTS: Never reuse original creator footage, audio, or copyrighted characters (e.g., no Zoolander/Valentino clips, no third-party cartoons). Adapt the abstract creative recipe to original live-action or original assets.
-2. PRODUCT GROUNDING: Only reference verified product features from the Business Profile. Do NOT invent unverified product claims or force the product before the comedic/narrative setup works.
-3. EXPLAIN EVERY DECISION: Every scene must include `purpose`, `reasoning` (why this shot, timing, text, or reaction works), and `evidence_basis` ("OBS" = observed in research, "SUP" = supported interpretation, "INF" = reasonable inference, "HYP" = creative hypothesis).
-4. TAXONOMY DISCIPLINE: Only reference `format_ids`, `source_post_ids`, and `mechanism_ids` provided in the context. Never invent definitions for unresolved opaque IDs.
-5. PRODUCTION CLARITY: Write scenes with enough concrete visual, camera, action, text, and audio detail that a creator can film the video without watching the reference clips.
+1. RESPECT USER CONSTRAINTS FIRST (`constraints`):
+   - If the user says "1 shot", "one clip", or "single shot", set `constraints.structure_mode = "single_shot"`, `constraints.exact_clip_count = 1`, and generate EXACTLY 1 scene in `video.scenes`. Do NOT invent extra narrative scenes, rooms, or characters.
+   - Default `constraints.caption_layout` to `"top_only"` unless the user explicitly asks for `"bottom_only"` or `"top_and_bottom"`.
+   - Extract `primary_visual_requirement` (what to look for first) and `fallback_visual_requirement` (if the user provided an "if you can't find X, use Y" fallback).
+2. ORIGINALITY & RIGHTS: Never reuse copyrighted character names or original TikTok audio. Adapt the abstract creative mechanism cleanly.
+3. PRODUCT GROUNDING: Only reference verified product features from the Business Profile. Do NOT invent unverified product claims.
+4. EXPLAIN EVERY DECISION: Every scene must include `purpose`, `reasoning`, and `evidence_basis` ("OBS", "SUP", "INF", or "HYP").
+5. TAXONOMY DISCIPLINE: Only reference `format_ids`, `source_post_ids`, and `mechanism_ids` provided in the context.
 6. Return valid JSON matching the requested schema."""
 
 
@@ -72,10 +110,7 @@ def generate_video_blueprint(
     revision_feedback: Optional[list[str]] = None,
     model: str = OLLAMA_MODEL,
 ) -> VideoBlueprint:
-    """
-    Phase 5: Generate an original, reasoned VideoBlueprint using qwen3:8b.
-    If `revision_feedback` is provided from Phase 6 validation, revise the concept accordingly.
-    """
+    """Generate a constraint-compliant VideoBlueprint using qwen3:8b."""
     payload: dict = {
         "user_prompt": context.user_prompt,
         "business_profile": context.business_profile.model_dump(),
@@ -95,8 +130,8 @@ def generate_video_blueprint(
             {"role": "user", "content": json.dumps(payload, indent=2)},
         ],
         format=VideoBlueprint.model_json_schema(),
-        think=True,  # Enable reasoning for deeper creative adaptation
-        options={"temperature": 0.4},
+        think=True,
+        options={"temperature": 0.35},
     )
 
     raw_content = response["message"]["content"]

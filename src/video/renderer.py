@@ -42,22 +42,25 @@ def _load_font(size: int = 54) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
 def _render_caption_png(
     top_text: str,
     bottom_text: str,
+    caption_layout: str,
     bg_mode: str,
     out_png: Path,
 ) -> None:
-    """Render a transparent 1080x1920 PNG containing wrapped top and bottom captions."""
+    """Render a transparent 1080x1920 PNG honoring caption_layout ('top_only' default)."""
     overlay = Image.new("RGBA", (CANVAS_W, CANVAS_H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    font = _load_font(size=54)
+    font = _load_font(size=56)
 
     text_color = (255, 255, 255, 255) if bg_mode == "black" else (15, 15, 15, 255)
     stroke_color = (0, 0, 0, 255) if bg_mode == "black" else (255, 255, 255, 255)
 
+    effective_top = top_text.strip() if caption_layout in ("top_only", "top_and_bottom") else ""
+    effective_bottom = bottom_text.strip() if caption_layout in ("bottom_only", "top_and_bottom") else ""
+
     def draw_centered_block(text: str, center_y: int) -> None:
-        cleaned = text.strip()
-        if not cleaned:
+        if not text:
             return
-        wrapped = textwrap.fill(cleaned, width=28)
+        wrapped = textwrap.fill(text, width=26)
         bbox = draw.multiline_textbbox((0, 0), wrapped, font=font, spacing=14, align="center")
         text_w = bbox[2] - bbox[0]
         text_h = bbox[3] - bbox[1]
@@ -74,10 +77,9 @@ def _render_caption_png(
             stroke_fill=stroke_color,
         )
 
-    draw_centered_block(top_text, center_y=290)
-    draw_centered_block(bottom_text, center_y=1610)
+    draw_centered_block(effective_top, center_y=320)
+    draw_centered_block(effective_bottom, center_y=1600)
     overlay.save(out_png, "PNG")
-
 
 def _probe_has_audio(clip_path: str) -> bool:
     """Check if input clip has an audio stream so concat never fails on silent clips."""
@@ -103,26 +105,28 @@ def _probe_has_audio(clip_path: str) -> bool:
 def _render_single_segment(
     ffmpeg_bin: str,
     segment: RenderSegment,
+    caption_layout: str,
     bg_mode: str,
     keep_audio: bool,
     work_dir: Path,
 ) -> Path:
-    """Render one 9:16 segment with centered background clip + top/bottom caption overlay."""
+    """Render one 9:16 segment with trimmed background clip + caption overlay."""
     caption_png = work_dir / f"caption_{segment.segment_index:02d}.png"
     seg_mp4 = work_dir / f"seg_{segment.segment_index:02d}.mp4"
 
     _render_caption_png(
         top_text=segment.top_caption,
         bottom_text=segment.bottom_caption,
+        caption_layout=caption_layout,
         bg_mode=bg_mode,
         out_png=caption_png,
     )
 
     bg_color = "black" if bg_mode == "black" else "white"
     dur = segment.duration_seconds
+    trim_start = max(0.0, segment.trim_start)
     has_audio = keep_audio and _probe_has_audio(segment.clip_path)
 
-    # Loop source clip if shorter than segment duration, scale to 1080w, pad to 1080x1920, overlay captions
     filter_complex = (
         f"[0:v]scale={CANVAS_W}:-2:force_original_aspect_ratio=decrease,"
         f"pad={CANVAS_W}:{CANVAS_H}:(ow-iw)/2:(oh-ih)/2:color={bg_color},"
@@ -133,6 +137,7 @@ def _render_single_segment(
     cmd = [
         ffmpeg_bin,
         "-y",
+        "-ss", f"{trim_start:.2f}",
         "-stream_loop", "-1",
         "-i", segment.clip_path,
         "-loop", "1",
@@ -140,7 +145,6 @@ def _render_single_segment(
     ]
 
     if not has_audio:
-        # Generate silent stereo audio track so all segments share identical stream layout
         cmd.extend(["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
 
     cmd.extend([
@@ -163,7 +167,6 @@ def _render_single_segment(
         raise RuntimeError(f"FFmpeg failed on segment {segment.segment_index}:\n{completed.stderr[-2000:]}")
 
     return seg_mp4
-
 
 def render_video_from_plan(
     plan: RenderPlan,
@@ -189,6 +192,7 @@ def render_video_from_plan(
                 bg_mode=plan.canvas_background,
                 keep_audio=plan.keep_clip_audio,
                 work_dir=work_dir,
+                caption_layout=plan.caption_layout
             )
             segment_files.append(seg_path)
 
