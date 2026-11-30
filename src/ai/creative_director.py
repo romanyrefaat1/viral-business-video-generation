@@ -5,6 +5,14 @@ from pydantic import BaseModel, Field
 
 from src.config import OLLAMA_MODEL
 from src.knowledge.resolver import CreativeDirectorContext
+from src.ai.creative_planning import (
+    CreativeStrategyPlan,
+    build_recipe_execution_contract,
+    canonicalize_blueprint_references,
+    create_creative_strategy_plan,
+    validate_blueprint_against_strategy,
+    validate_creative_strategy_plan,
+)
 
 EvidenceLabel = Literal["OBS", "SUP", "INF", "HYP", "UNK"]
 
@@ -193,6 +201,13 @@ class VideoBlueprint(BaseModel):
     originality: OriginalityAssessment
     decision_log: list[DecisionLogEntry] = Field(min_length=3)
     production: ProductionPlan
+    creative_strategy: Optional[CreativeStrategyPlan] = Field(
+        default=None,
+        description=(
+            "Accepted recipe-first strategy plan used to create this blueprint. "
+            "Newly generated blueprints must include it; optional only for legacy saved files."
+        ),
+    )
 
 
 DIRECTOR_SYSTEM_PROMPT = """You are LLM 2: Creative Director for a TikTok Clothing-Brand Creative Intelligence Engine (TCI v1.0).
@@ -220,15 +235,31 @@ Mandatory Rules:
    - Only cite valid IDs from the provided `taxonomy_contract` and `selected_formats` (`P`, `FR`, `M`, `T`, `S`, `E`, `R`, `AU`, `H`, `RT`, `V`, `N`, `X`, `AD`, `PI`, `RB`, `SF`).
    - Every scene and decision-log entry must carry an accurate evidence label (`OBS`, `SUP`, `INF`, `HYP`, `UNK`). Never state observed effects as proven creator intent, and never assign meaning to incidental details (`V09`).
    - Disclose weak evidence in `references.weak_evidence_notes` if citing single-source mechanisms (`M10`, `M15`, `M21`) or incomplete source records (`P02`, `P09`).
-6. Return valid JSON matching the requested schema."""
+6. Return valid JSON matching the requested schema.
+7. RECIPE-FIRST EXECUTION (mandatory): use the supplied `approved_creative_strategy` as the binding creative plan. `creative_strategy` in the output must reproduce that approved plan, not create a different one.
+   - `primary_recipe_id` is the one dominant narrative/comedy engine. Cite it and its matching format in `references`; do not blend in a second equal engine.
+   - Every canonical invariant in `invariant_coverage` must appear in the actual scene sequence, caption, action, or audio. The `preserved_by` note is a plan, not proof: implement it visibly.
+   - Do not add an element listed under `invalidating_changes` or its equivalent.
+   - A supporting format is optional and subordinate. Do not use it if it competes with the primary joke.
+8. LOCALIZED, AUDIENCE-SPECIFIC EXECUTION: translate the strategy into the audience's natural speech and behavior. When the audience is Egyptian and the brand voice supports it, use natural Egyptian Arabic for captions/dialogue rather than generic English meme copy. Avoid caricature and forced slang.
+9. SIMPLE FILMABLE PAYOFF: one central joke, one clear setup, and a legible payoff. Do not add unrelated falls, reaction shots, captions that explain the joke, or decorative production details unless they serve the selected recipe.
+10. The blueprint's `creative_strategy` field must equal the accepted plan supplied in the payload.
+11. REFERENCE FIELD NAMESPACES: `references.format_ids` must contain only exact Layer 3 `format_id` slugs; `references.recipe_ids` must contain only the matching recipe IDs such as `FR07`. Never put an `FRxx` value in `format_ids`."""
 
 
 def generate_video_blueprint(
     context: CreativeDirectorContext,
     revision_feedback: Optional[list[str]] = None,
     model: str = OLLAMA_MODEL,
+    strategy_plan: Optional[CreativeStrategyPlan] = None,
 ) -> VideoBlueprint:
-    """Generate a TCI-compliant VideoBlueprint."""
+    """Plan once per concept, then generate or revise its full VideoBlueprint."""
+    if strategy_plan is None:
+        strategy_plan = create_creative_strategy_plan(context=context, model=model)
+    else:
+        validate_creative_strategy_plan(strategy_plan, context)
+    recipe_contract = build_recipe_execution_contract(context)
+
     payload: dict = {
         "user_prompt": context.user_prompt,
         "business_profile": context.business_profile.model_dump(),
@@ -236,6 +267,8 @@ def generate_video_blueprint(
         "selected_formats": [
             c.model_dump() for c in context.selected_format_contexts
         ],
+        "recipe_execution_contract": recipe_contract,
+        "approved_creative_strategy": strategy_plan.model_dump(),
     }
 
     if revision_feedback:
@@ -248,9 +281,18 @@ def generate_video_blueprint(
             {"role": "user", "content": json.dumps(payload, indent=2)},
         ],
         format=VideoBlueprint.model_json_schema(),
-        think=True,
+        think=False, # temporarily
         options={"temperature": 0.35},
     )
 
     raw_content = response["message"]["content"]
-    return VideoBlueprint.model_validate_json(raw_content)
+    blueprint = VideoBlueprint.model_validate_json(raw_content)
+
+    # References are deterministic provenance from the accepted strategy.
+    canonicalize_blueprint_references(blueprint, strategy_plan, context)
+
+    # Keep the validated planner output authoritative even if the final generation
+    # model omits or paraphrases the optional metadata field.
+    validate_blueprint_against_strategy(blueprint, strategy_plan, context)
+    blueprint.creative_strategy = strategy_plan
+    return blueprint

@@ -65,6 +65,11 @@ def evaluate_blueprint(
         "captions": [s.on_screen_text for s in blueprint.video.scenes],
         "format_ids": blueprint.references.format_ids,
         "recipe_ids": blueprint.references.recipe_ids,
+        "creative_strategy": (
+            blueprint.creative_strategy.model_dump()
+            if getattr(blueprint, "creative_strategy", None) is not None
+            else None
+        ),
         "checks": [c.to_dict() for c in checks],
         "judge": judge,
         "det_score": round(det_score, 3),

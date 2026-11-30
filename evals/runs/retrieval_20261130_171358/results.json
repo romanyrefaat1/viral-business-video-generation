@@ -1,0 +1,4224 @@
+{
+  "meta": {
+    "created": "2026-11-30T17:13:58+00:00",
+    "brand": "go-native",
+    "top_k": 5,
+    "source": "Layer 3 deterministic retrieval benchmark"
+  },
+  "metrics": {
+    "cases": 19,
+    "labelled_cases": 18,
+    "hit_at_1": 1.0,
+    "hit_at_k": 1.0,
+    "mean_reciprocal_rank": 1.0,
+    "empty_results": 0,
+    "constraint_violations": 0,
+    "unsatisfied_hard_constraints": 0
+  },
+  "items": [
+    {
+      "id": "wardrobe-01",
+      "prompt": "Make a funny video about having too many hoodies and nothing to wear.",
+      "expected_recipes": [
+        "FR01",
+        "FR03"
+      ],
+      "ranked_recipes": [
+        "FR01",
+        "FR03",
+        "FR12",
+        "FR02",
+        "FR04"
+      ],
+      "ranked_format_ids": [
+        "pov-couple-argument-animated-sketch",
+        "captioned-animated-clip-wardrobe-paradox",
+        "single-take-oversized-proportion-gag",
+        "role-mapped-caught-wearing-reveal",
+        "letterboxed-pop-culture-runway-meme"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "primary intent route: wardrobe_humour -> FR01; prompt terms: noth, wear (+2.0); description fit (+0.8); product category fit (+3.0); brand context (+0.1).",
+          "score": 14.8,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "captioned-animated-clip-wardrobe-paradox",
+          "recipe_id": "FR03",
+          "name": "Animated Wardrobe Overflow — I Have Nothing to Wear",
+          "short_description": "A character surrounded by clothing rejects even an unusually appealing outfit, exposing that the problem is suitability or personal standards rather than supply.",
+          "mechanisms": [
+            "M03:Contradiction",
+            "M20:Offer-and-reject",
+            "M09:Escalation",
+            "M14:Label mapping",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (static quote + avalanche carry the premise)",
+          "shot_count": 1,
+          "product_categories": [
+            "capsule wardrobe",
+            "mix-and-match basics",
+            "occasionwear",
+            "comfortwear"
+          ],
+          "use_when": [
+            "brand audience recognizes wardrobe indecision",
+            "brand can dramatize a strong but rejected outfit option",
+            "concept works as a quick visual contradiction"
+          ],
+          "avoid_when": [
+            "brand cannot show a compelling offered option",
+            "the humor would shame the audience",
+            "product claims about versatility or comfort are unsupported"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: wardrobe_humour -> FR03; prompt terms: noth, wear (+2.0); audience alignment (+0.4); brand context (+0.2).",
+          "score": 11.525,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: wardrobe_humour -> FR12; prompt terms: wear (+1.0); use-case fit: hoody (+0.6); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 6.575,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "prompt terms: wear (+1.0); description fit (+0.2); catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 3.65,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "letterboxed-pop-culture-runway-meme",
+          "recipe_id": "FR04",
+          "name": "Zoolander Valentino Runway — The Living-Room Runway",
+          "short_description": "A serious fashion-runway performance is reframed as the exaggerated way someone shows off a newly arrived clothing order at home.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M06:Deadpan delivery",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (runway + two-tier caption sufficient; beat adds rhythm)",
+          "shot_count": 6,
+          "product_categories": [
+            "new collection",
+            "outerwear",
+            "statement pieces",
+            "new arrivals",
+            "sneakers"
+          ],
+          "use_when": [
+            "brand wants to dramatize a new arrival or collection",
+            "audience responds to fashion confidence and theatrical presentation",
+            "brand can film a clear grand performance in an ordinary setting"
+          ],
+          "avoid_when": [
+            "brand has no visually distinctive garment",
+            "concept requires copyrighted runway footage",
+            "the everyday trigger cannot be communicated clearly"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: wardrobe_humour -> FR04; audience alignment (+0.4); brand context (+0.1).",
+          "score": 2.975,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "wardrobe-02",
+      "prompt": "A relatable wardrobe complaint that ends with a clever redefinition.",
+      "expected_recipes": [
+        "FR01",
+        "FR03"
+      ],
+      "ranked_recipes": [
+        "FR01",
+        "FR03",
+        "FR12",
+        "FR04",
+        "FR02"
+      ],
+      "ranked_format_ids": [
+        "pov-couple-argument-animated-sketch",
+        "single-image-identity-metaphor-meme",
+        "single-take-oversized-proportion-gag",
+        "letterboxed-pop-culture-runway-meme",
+        "role-mapped-caught-wearing-reveal"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "primary intent route: wardrobe_humour -> FR01; prompt terms: wardrobe (+1.3); use-case fit: complaint, relatable, wardrobe (+2.5); description fit (+0.3); product category fit (+3.0); brand context (+0.1).",
+          "score": 10.717,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "primary intent route: wardrobe_humour -> FR03; prompt terms: wardrobe (+1.3); description fit (+0.3); audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 6.392,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: wardrobe_humour -> FR12; catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 4.95,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "letterboxed-pop-culture-runway-meme",
+          "recipe_id": "FR04",
+          "name": "Zoolander Valentino Runway — The Living-Room Runway",
+          "short_description": "A serious fashion-runway performance is reframed as the exaggerated way someone shows off a newly arrived clothing order at home.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M06:Deadpan delivery",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (runway + two-tier caption sufficient; beat adds rhythm)",
+          "shot_count": 6,
+          "product_categories": [
+            "new collection",
+            "outerwear",
+            "statement pieces",
+            "new arrivals",
+            "sneakers"
+          ],
+          "use_when": [
+            "brand wants to dramatize a new arrival or collection",
+            "audience responds to fashion confidence and theatrical presentation",
+            "brand can film a clear grand performance in an ordinary setting"
+          ],
+          "avoid_when": [
+            "brand has no visually distinctive garment",
+            "concept requires copyrighted runway footage",
+            "the everyday trigger cannot be communicated clearly"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: wardrobe_humour -> FR04; audience alignment (+0.4); brand context (+0.1).",
+          "score": 2.975,
+          "intent_matches": [
+            "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 2.4,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "couple-01",
+      "prompt": "A relatable video about my girlfriend stealing my hoodie.",
+      "expected_recipes": [
+        "FR02",
+        "FR11",
+        "FR12"
+      ],
+      "ranked_recipes": [
+        "FR02",
+        "FR12",
+        "FR11",
+        "FR01",
+        "FR03"
+      ],
+      "ranked_format_ids": [
+        "role-mapped-caught-wearing-reveal",
+        "single-take-oversized-proportion-gag",
+        "wearer-reactor-exaggerated-awe-edit",
+        "pov-couple-argument-animated-sketch",
+        "single-image-identity-metaphor-meme"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR02; prompt terms: girlfriend, hoodie (+3.2); catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 15.35,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR12; prompt terms: hoodie (+1.6); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 13.8,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR11; catalog fit: cut (+0.8).",
+          "score": 10.55,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "use-case fit: relatable (+1.0); product category fit (+3.0); brand context (+0.1).",
+          "score": 4.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "supporting intent route: relationship_clothing -> FR03; audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 3.725,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "couple-02",
+      "prompt": "Make a video couples will send each other about sharing clothes.",
+      "expected_recipes": [
+        "FR02",
+        "FR11",
+        "FR12"
+      ],
+      "ranked_recipes": [
+        "FR12",
+        "FR02",
+        "FR11",
+        "FR01",
+        "FR03"
+      ],
+      "ranked_format_ids": [
+        "single-take-oversized-proportion-gag",
+        "role-mapped-caught-wearing-reveal",
+        "wearer-reactor-exaggerated-awe-edit",
+        "pov-couple-argument-animated-sketch",
+        "single-image-identity-metaphor-meme"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR12; prompt terms: cloth (+1.1); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 12.593,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR02; prompt terms: cloth (+1.1); catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 12.543,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR11; use-case fit: coupl (+0.7); catalog fit: cut (+0.8).",
+          "score": 10.514,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "prompt terms: cloth, other (+2.3); use-case fit: coupl (+0.7); description fit (+0.3); product category fit (+3.0); brand context (+0.1).",
+          "score": 6.336,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "supporting intent route: relationship_clothing -> FR03; prompt terms: shar (+1.1); audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 4.868,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "drop-01",
+      "prompt": "We're dropping a new hoodie collection on Friday. Make a teaser.",
+      "expected_recipes": [
+        "FR07",
+        "FR08",
+        "FR09"
+      ],
+      "ranked_recipes": [
+        "FR07",
+        "FR08",
+        "FR09",
+        "FR01",
+        "FR10"
+      ],
+      "ranked_format_ids": [
+        "stealth-capture-gallery-drop-teaser",
+        "meme-cloak-audio-pivot-restock",
+        "chain-interview-relay-drop-pivot",
+        "pov-couple-argument-animated-sketch",
+        "stack-to-sequence-collection-montage"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "stealth-capture-gallery-drop-teaser",
+          "recipe_id": "FR07",
+          "name": "Sneaky Outfit Photo Skit into KX Coming Soon Drop Teaser",
+          "short_description": "A wordless skit about faking a phone call to secretly photograph someone's outfit uses the phone's photo gallery for product close-ups before ending on a drop teaser.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M13:Pattern interruption",
+            "M04:Bait-and-switch / Trojan format",
+            "M19:Embedded utility",
+            "M12:Aspiration"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "yes (completely wordless visual narrative)",
+          "shot_count": 5,
+          "product_categories": [
+            "streetwear tops",
+            "jackets",
+            "sneakers",
+            "hoodies",
+            "upcoming drop pieces"
+          ],
+          "use_when": [
+            "teasing an upcoming drop or pre-launch signup",
+            "targeting international/multilingual audiences without voice-over",
+            "showing garment details organically via phone screen"
+          ],
+          "avoid_when": [
+            "filming unconsented strangers in public"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF04,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR07; prompt terms: drop, teaser (+2.3); use-case fit: drop (+0.7); description fit (+0.6); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 14.546,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "meme-cloak-audio-pivot-restock",
+          "recipe_id": "FR08",
+          "name": "Duet Bait-and-Switch Into Sweatsuit Restock Reveal",
+          "short_description": "Nine seconds of a nostalgic split-screen duet gag abruptly break on a shouted 'SIKE!' into a crisp, well-lit sweatsuit restock showcase.",
+          "mechanisms": [
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M19:Embedded utility"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (heavily audio-dependent; the pivot is an audio break)",
+          "shot_count": 5,
+          "product_categories": [
+            "sweatsuits",
+            "hoodies",
+            "wide-leg sweatpants",
+            "core restock items",
+            "outerwear"
+          ],
+          "use_when": [
+            "announcing a restock or core drop",
+            "audience suffers from ad blindness",
+            "brand can film a sharp low-fi-to-crisp visual contrast"
+          ],
+          "avoid_when": [
+            "viewer base watches predominantly muted without sound",
+            "brand lacks permission for a third-party duet clip"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR08; prompt terms: drop (+1.1); use-case fit: drop (+0.7); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 12.832,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "chain-interview-relay-drop-pivot",
+          "recipe_id": "FR09",
+          "name": "Street Interview Chain Bait-and-Switch for 003 Clothing Drop",
+          "short_description": "A street-interview 'pass it on' message chain mutates across five prop-holding participants until the final answer announces a clothing drop, pivoting via a scream and beat drop into a multi-outfit flat-lay.",
+          "mechanisms": [
+            "M21:Chain mutation",
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M09:Escalation",
+            "M15:Audience participation / running gag",
+            "M01:Incongruity"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (audio-dependent; the spoken chain and scream/beat pivot carry the turn)",
+          "shot_count": 10,
+          "product_categories": [
+            "streetwear drops",
+            "hoodies",
+            "zip fleece",
+            "baggy denim",
+            "sweatpants",
+            "multi-piece capsule launches"
+          ],
+          "use_when": [
+            "launching a multi-outfit streetwear drop",
+            "maximizing comment section engagement and repeat brand recognition",
+            "having 4–5 consenting participants or staff for a relay"
+          ],
+          "avoid_when": [
+            "audience watches muted",
+            "brand cannot clear participants or avoid sensitive/weapon props (use group-chat screenshot relay instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF07,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR09; prompt terms: drop (+1.1); use-case fit: drop (+0.7); description fit (+0.3); audience alignment (+0.4); brand context (+0.2).",
+          "score": 12.468,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "prompt terms: collection, new (+2.3); description fit (+0.3); product category fit (+3.0); brand context (+0.1).",
+          "score": 5.621,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "stack-to-sequence-collection-montage",
+          "recipe_id": "FR10",
+          "name": "Ralph Lauren Sweater Collection Lip-Sync Showcase",
+          "short_description": "Holding a tall folded stack of 12 sweaters creates an immediate quantity hook before rapid beat-synced cuts show each garment worn with an identical base outfit and static tripod frame.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M19:Embedded utility",
+            "M12:Aspiration / wealth fantasy",
+            "M14:Label mapping (noun substitution)",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI03",
+          "works_muted": "partially (works visually as a clean lookbook; joke requires audio)",
+          "shot_count": 13,
+          "product_categories": [
+            "knitwear",
+            "sweaters",
+            "cardigans",
+            "colourway drops",
+            "outerwear",
+            "caps/accessories"
+          ],
+          "use_when": [
+            "launching a multi-colourway or seasonal collection (8–12 pieces)",
+            "maximizing bookmark/wishlist saves",
+            "wanting a 20-minute single-creator tripod shoot"
+          ],
+          "avoid_when": [
+            "brand only has 1–3 SKUs to show",
+            "garments have small text slogans that cannot be read in 0.5–1.0s cuts (CV11)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "supporting intent route: drop_launch_restock -> FR10; prompt terms: collection (+1.1); use-case fit: collection (+0.7); description fit (+0.3).",
+          "score": 4.643,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "drop-02",
+      "prompt": "Our best-selling jacket is restocking this weekend. Create a restock announcement.",
+      "expected_recipes": [
+        "FR07",
+        "FR08",
+        "FR09"
+      ],
+      "ranked_recipes": [
+        "FR08",
+        "FR07",
+        "FR09",
+        "FR06",
+        "FR01"
+      ],
+      "ranked_format_ids": [
+        "meme-cloak-audio-pivot-restock",
+        "stealth-capture-gallery-drop-teaser",
+        "chain-interview-relay-drop-pivot",
+        "literal-fit-check-flat-lay-reveal",
+        "pov-couple-argument-animated-sketch"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "meme-cloak-audio-pivot-restock",
+          "recipe_id": "FR08",
+          "name": "Duet Bait-and-Switch Into Sweatsuit Restock Reveal",
+          "short_description": "Nine seconds of a nostalgic split-screen duet gag abruptly break on a shouted 'SIKE!' into a crisp, well-lit sweatsuit restock showcase.",
+          "mechanisms": [
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M19:Embedded utility"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (heavily audio-dependent; the pivot is an audio break)",
+          "shot_count": 5,
+          "product_categories": [
+            "sweatsuits",
+            "hoodies",
+            "wide-leg sweatpants",
+            "core restock items",
+            "outerwear"
+          ],
+          "use_when": [
+            "announcing a restock or core drop",
+            "audience suffers from ad blindness",
+            "brand can film a sharp low-fi-to-crisp visual contrast"
+          ],
+          "avoid_when": [
+            "viewer base watches predominantly muted without sound",
+            "brand lacks permission for a third-party duet clip"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR08; prompt terms: announcement, restock (+2.7); use-case fit: restock (+0.8); description fit (+0.3); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 14.058,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "stealth-capture-gallery-drop-teaser",
+          "recipe_id": "FR07",
+          "name": "Sneaky Outfit Photo Skit into KX Coming Soon Drop Teaser",
+          "short_description": "A wordless skit about faking a phone call to secretly photograph someone's outfit uses the phone's photo gallery for product close-ups before ending on a drop teaser.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M13:Pattern interruption",
+            "M04:Bait-and-switch / Trojan format",
+            "M19:Embedded utility",
+            "M12:Aspiration"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "yes (completely wordless visual narrative)",
+          "shot_count": 5,
+          "product_categories": [
+            "streetwear tops",
+            "jackets",
+            "sneakers",
+            "hoodies",
+            "upcoming drop pieces"
+          ],
+          "use_when": [
+            "teasing an upcoming drop or pre-launch signup",
+            "targeting international/multilingual audiences without voice-over",
+            "showing garment details organically via phone screen"
+          ],
+          "avoid_when": [
+            "filming unconsented strangers in public"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF04,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR07; prompt terms: restock (+1.3); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 11.558,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "chain-interview-relay-drop-pivot",
+          "recipe_id": "FR09",
+          "name": "Street Interview Chain Bait-and-Switch for 003 Clothing Drop",
+          "short_description": "A street-interview 'pass it on' message chain mutates across five prop-holding participants until the final answer announces a clothing drop, pivoting via a scream and beat drop into a multi-outfit flat-lay.",
+          "mechanisms": [
+            "M21:Chain mutation",
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M09:Escalation",
+            "M15:Audience participation / running gag",
+            "M01:Incongruity"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (audio-dependent; the spoken chain and scream/beat pivot carry the turn)",
+          "shot_count": 10,
+          "product_categories": [
+            "streetwear drops",
+            "hoodies",
+            "zip fleece",
+            "baggy denim",
+            "sweatpants",
+            "multi-piece capsule launches"
+          ],
+          "use_when": [
+            "launching a multi-outfit streetwear drop",
+            "maximizing comment section engagement and repeat brand recognition",
+            "having 4–5 consenting participants or staff for a relay"
+          ],
+          "avoid_when": [
+            "audience watches muted",
+            "brand cannot clear participants or avoid sensitive/weapon props (use group-chat screenshot relay instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF07,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR09; prompt terms: restock (+1.3); audience alignment (+0.4); brand context (+0.2).",
+          "score": 10.908,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "literal-fit-check-flat-lay-reveal",
+          "recipe_id": "FR06",
+          "name": "Boyfriend Outfit Flat-Lay Reveal Outside",
+          "short_description": "An earnest couple fit-check intro hard-cuts to a top-down flat-lay of every single garment laid out on the ground next to the wearer's bare legs.",
+          "mechanisms": [
+            "M10:Literalization",
+            "M03:Contradiction",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M19:Embedded utility",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "partially (visual flat-lay gag is immediately readable; sincere narration sharpens)",
+          "shot_count": 2,
+          "product_categories": [
+            "full head-to-toe sets",
+            "loungewear",
+            "multi-pocket outerwear",
+            "layered outfits"
+          ],
+          "use_when": [
+            "showcasing 4–6 coordinated items in one video",
+            "brand wants organic phone realism",
+            "demonstrating functional features like pocket capacity or layering"
+          ],
+          "avoid_when": [
+            "brand requires strict modesty/no implied undress (use pocket-inventory or full-size-run variant instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF03,SF06,SF08",
+          "reason_for_retrieval": "supporting intent route: drop_launch_restock -> FR06; catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 3.35,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "drop-03",
+      "prompt": "Announce our limited summer capsule coming soon without showing it fully.",
+      "expected_recipes": [
+        "FR07",
+        "FR08",
+        "FR09"
+      ],
+      "ranked_recipes": [
+        "FR07",
+        "FR08",
+        "FR09",
+        "FR06",
+        "FR10"
+      ],
+      "ranked_format_ids": [
+        "stealth-capture-gallery-drop-teaser",
+        "meme-cloak-audio-pivot-restock",
+        "chain-interview-relay-drop-pivot",
+        "literal-fit-check-flat-lay-reveal",
+        "stack-to-sequence-collection-montage"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "stealth-capture-gallery-drop-teaser",
+          "recipe_id": "FR07",
+          "name": "Sneaky Outfit Photo Skit into KX Coming Soon Drop Teaser",
+          "short_description": "A wordless skit about faking a phone call to secretly photograph someone's outfit uses the phone's photo gallery for product close-ups before ending on a drop teaser.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M13:Pattern interruption",
+            "M04:Bait-and-switch / Trojan format",
+            "M19:Embedded utility",
+            "M12:Aspiration"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "yes (completely wordless visual narrative)",
+          "shot_count": 5,
+          "product_categories": [
+            "streetwear tops",
+            "jackets",
+            "sneakers",
+            "hoodies",
+            "upcoming drop pieces"
+          ],
+          "use_when": [
+            "teasing an upcoming drop or pre-launch signup",
+            "targeting international/multilingual audiences without voice-over",
+            "showing garment details organically via phone screen"
+          ],
+          "avoid_when": [
+            "filming unconsented strangers in public"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF04,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR07; prompt terms: coming, soon (+1.8); use-case fit: show, without (+1.1); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 13.114,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "meme-cloak-audio-pivot-restock",
+          "recipe_id": "FR08",
+          "name": "Duet Bait-and-Switch Into Sweatsuit Restock Reveal",
+          "short_description": "Nine seconds of a nostalgic split-screen duet gag abruptly break on a shouted 'SIKE!' into a crisp, well-lit sweatsuit restock showcase.",
+          "mechanisms": [
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M19:Embedded utility"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (heavily audio-dependent; the pivot is an audio break)",
+          "shot_count": 5,
+          "product_categories": [
+            "sweatsuits",
+            "hoodies",
+            "wide-leg sweatpants",
+            "core restock items",
+            "outerwear"
+          ],
+          "use_when": [
+            "announcing a restock or core drop",
+            "audience suffers from ad blindness",
+            "brand can film a sharp low-fi-to-crisp visual contrast"
+          ],
+          "avoid_when": [
+            "viewer base watches predominantly muted without sound",
+            "brand lacks permission for a third-party duet clip"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR08; prompt terms: announce (+0.9); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 11.114,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "chain-interview-relay-drop-pivot",
+          "recipe_id": "FR09",
+          "name": "Street Interview Chain Bait-and-Switch for 003 Clothing Drop",
+          "short_description": "A street-interview 'pass it on' message chain mutates across five prop-holding participants until the final answer announces a clothing drop, pivoting via a scream and beat drop into a multi-outfit flat-lay.",
+          "mechanisms": [
+            "M21:Chain mutation",
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M09:Escalation",
+            "M15:Audience participation / running gag",
+            "M01:Incongruity"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (audio-dependent; the spoken chain and scream/beat pivot carry the turn)",
+          "shot_count": 10,
+          "product_categories": [
+            "streetwear drops",
+            "hoodies",
+            "zip fleece",
+            "baggy denim",
+            "sweatpants",
+            "multi-piece capsule launches"
+          ],
+          "use_when": [
+            "launching a multi-outfit streetwear drop",
+            "maximizing comment section engagement and repeat brand recognition",
+            "having 4–5 consenting participants or staff for a relay"
+          ],
+          "avoid_when": [
+            "audience watches muted",
+            "brand cannot clear participants or avoid sensitive/weapon props (use group-chat screenshot relay instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF07,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR09; audience alignment (+0.4); brand context (+0.2).",
+          "score": 9.575,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "literal-fit-check-flat-lay-reveal",
+          "recipe_id": "FR06",
+          "name": "Boyfriend Outfit Flat-Lay Reveal Outside",
+          "short_description": "An earnest couple fit-check intro hard-cuts to a top-down flat-lay of every single garment laid out on the ground next to the wearer's bare legs.",
+          "mechanisms": [
+            "M10:Literalization",
+            "M03:Contradiction",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M19:Embedded utility",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "partially (visual flat-lay gag is immediately readable; sincere narration sharpens)",
+          "shot_count": 2,
+          "product_categories": [
+            "full head-to-toe sets",
+            "loungewear",
+            "multi-pocket outerwear",
+            "layered outfits"
+          ],
+          "use_when": [
+            "showcasing 4–6 coordinated items in one video",
+            "brand wants organic phone realism",
+            "demonstrating functional features like pocket capacity or layering"
+          ],
+          "avoid_when": [
+            "brand requires strict modesty/no implied undress (use pocket-inventory or full-size-run variant instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF03,SF06,SF08",
+          "reason_for_retrieval": "supporting intent route: drop_launch_restock -> FR06; prompt terms: show (+0.9); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 4.239,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "stack-to-sequence-collection-montage",
+          "recipe_id": "FR10",
+          "name": "Ralph Lauren Sweater Collection Lip-Sync Showcase",
+          "short_description": "Holding a tall folded stack of 12 sweaters creates an immediate quantity hook before rapid beat-synced cuts show each garment worn with an identical base outfit and static tripod frame.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M19:Embedded utility",
+            "M12:Aspiration / wealth fantasy",
+            "M14:Label mapping (noun substitution)",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI03",
+          "works_muted": "partially (works visually as a clean lookbook; joke requires audio)",
+          "shot_count": 13,
+          "product_categories": [
+            "knitwear",
+            "sweaters",
+            "cardigans",
+            "colourway drops",
+            "outerwear",
+            "caps/accessories"
+          ],
+          "use_when": [
+            "launching a multi-colourway or seasonal collection (8–12 pieces)",
+            "maximizing bookmark/wishlist saves",
+            "wanting a 20-minute single-creator tripod shoot"
+          ],
+          "avoid_when": [
+            "brand only has 1–3 SKUs to show",
+            "garments have small text slogans that cannot be read in 0.5–1.0s cuts (CV11)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "supporting intent route: drop_launch_restock -> FR10; prompt terms: show (+0.9); description fit (+0.2).",
+          "score": 3.611,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "showcase-01",
+      "prompt": "Show our new collection in a fast montage with captions.",
+      "expected_recipes": [
+        "FR06",
+        "FR10"
+      ],
+      "ranked_recipes": [
+        "FR10",
+        "FR06",
+        "FR01",
+        "FR04",
+        "FR11"
+      ],
+      "ranked_format_ids": [
+        "stack-to-sequence-collection-montage",
+        "literal-fit-check-flat-lay-reveal",
+        "pov-couple-argument-animated-sketch",
+        "letterboxed-pop-culture-runway-meme",
+        "wearer-reactor-exaggerated-awe-edit"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "stack-to-sequence-collection-montage",
+          "recipe_id": "FR10",
+          "name": "Ralph Lauren Sweater Collection Lip-Sync Showcase",
+          "short_description": "Holding a tall folded stack of 12 sweaters creates an immediate quantity hook before rapid beat-synced cuts show each garment worn with an identical base outfit and static tripod frame.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M19:Embedded utility",
+            "M12:Aspiration / wealth fantasy",
+            "M14:Label mapping (noun substitution)",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI03",
+          "works_muted": "partially (works visually as a clean lookbook; joke requires audio)",
+          "shot_count": 13,
+          "product_categories": [
+            "knitwear",
+            "sweaters",
+            "cardigans",
+            "colourway drops",
+            "outerwear",
+            "caps/accessories"
+          ],
+          "use_when": [
+            "launching a multi-colourway or seasonal collection (8–12 pieces)",
+            "maximizing bookmark/wishlist saves",
+            "wanting a 20-minute single-creator tripod shoot"
+          ],
+          "avoid_when": [
+            "brand only has 1–3 SKUs to show",
+            "garments have small text slogans that cannot be read in 0.5–1.0s cuts (CV11)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: product_showcase -> FR10; prompt terms: collection, montage, show (+4.0); use-case fit: collection (+0.8); description fit (+1.0).",
+          "score": 14.833,
+          "intent_matches": [
+            "showcase products or a collection without a conventional lookbook"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "literal-fit-check-flat-lay-reveal",
+          "recipe_id": "FR06",
+          "name": "Boyfriend Outfit Flat-Lay Reveal Outside",
+          "short_description": "An earnest couple fit-check intro hard-cuts to a top-down flat-lay of every single garment laid out on the ground next to the wearer's bare legs.",
+          "mechanisms": [
+            "M10:Literalization",
+            "M03:Contradiction",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M19:Embedded utility",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "partially (visual flat-lay gag is immediately readable; sincere narration sharpens)",
+          "shot_count": 2,
+          "product_categories": [
+            "full head-to-toe sets",
+            "loungewear",
+            "multi-pocket outerwear",
+            "layered outfits"
+          ],
+          "use_when": [
+            "showcasing 4–6 coordinated items in one video",
+            "brand wants organic phone realism",
+            "demonstrating functional features like pocket capacity or layering"
+          ],
+          "avoid_when": [
+            "brand requires strict modesty/no implied undress (use pocket-inventory or full-size-run variant instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF03,SF06,SF08",
+          "reason_for_retrieval": "primary intent route: product_showcase -> FR06; prompt terms: show (+1.3); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 11.183,
+          "intent_matches": [
+            "showcase products or a collection without a conventional lookbook"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "prompt terms: collection, new (+2.7); use-case fit: show (+0.8); description fit (+0.3); product category fit (+3.0); brand context (+0.1).",
+          "score": 6.883,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "letterboxed-pop-culture-runway-meme",
+          "recipe_id": "FR04",
+          "name": "Zoolander Valentino Runway — The Living-Room Runway",
+          "short_description": "A serious fashion-runway performance is reframed as the exaggerated way someone shows off a newly arrived clothing order at home.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M06:Deadpan delivery",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (runway + two-tier caption sufficient; beat adds rhythm)",
+          "shot_count": 6,
+          "product_categories": [
+            "new collection",
+            "outerwear",
+            "statement pieces",
+            "new arrivals",
+            "sneakers"
+          ],
+          "use_when": [
+            "brand wants to dramatize a new arrival or collection",
+            "audience responds to fashion confidence and theatrical presentation",
+            "brand can film a clear grand performance in an ordinary setting"
+          ],
+          "avoid_when": [
+            "brand has no visually distinctive garment",
+            "concept requires copyrighted runway footage",
+            "the everyday trigger cannot be communicated clearly"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09",
+          "reason_for_retrieval": "prompt terms: new, show (+2.7); use-case fit: collection, new (+1.7); description fit (+0.7); audience alignment (+0.4); brand context (+0.1).",
+          "score": 5.475,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "prompt terms: new, show (+2.7); description fit (+0.3); catalog fit: cut (+0.8).",
+          "score": 3.8,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "showcase-02",
+      "prompt": "Showcase our unisex pieces without it feeling like a lookbook.",
+      "expected_recipes": [
+        "FR06",
+        "FR10"
+      ],
+      "ranked_recipes": [
+        "FR10",
+        "FR06",
+        "FR05",
+        "FR07",
+        "FR01"
+      ],
+      "ranked_format_ids": [
+        "stack-to-sequence-collection-montage",
+        "literal-fit-check-flat-lay-reveal",
+        "two-tier-slogan-garment-find",
+        "stealth-capture-gallery-drop-teaser",
+        "pov-couple-argument-animated-sketch"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "stack-to-sequence-collection-montage",
+          "recipe_id": "FR10",
+          "name": "Ralph Lauren Sweater Collection Lip-Sync Showcase",
+          "short_description": "Holding a tall folded stack of 12 sweaters creates an immediate quantity hook before rapid beat-synced cuts show each garment worn with an identical base outfit and static tripod frame.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M19:Embedded utility",
+            "M12:Aspiration / wealth fantasy",
+            "M14:Label mapping (noun substitution)",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI03",
+          "works_muted": "partially (works visually as a clean lookbook; joke requires audio)",
+          "shot_count": 13,
+          "product_categories": [
+            "knitwear",
+            "sweaters",
+            "cardigans",
+            "colourway drops",
+            "outerwear",
+            "caps/accessories"
+          ],
+          "use_when": [
+            "launching a multi-colourway or seasonal collection (8–12 pieces)",
+            "maximizing bookmark/wishlist saves",
+            "wanting a 20-minute single-creator tripod shoot"
+          ],
+          "avoid_when": [
+            "brand only has 1–3 SKUs to show",
+            "garments have small text slogans that cannot be read in 0.5–1.0s cuts (CV11)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: product_showcase -> FR10; prompt terms: lookbook, showcase (+2.3); use-case fit: piec (+0.7); description fit (+0.3).",
+          "score": 6.786,
+          "intent_matches": [
+            "showcase products or a collection without a conventional lookbook"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "literal-fit-check-flat-lay-reveal",
+          "recipe_id": "FR06",
+          "name": "Boyfriend Outfit Flat-Lay Reveal Outside",
+          "short_description": "An earnest couple fit-check intro hard-cuts to a top-down flat-lay of every single garment laid out on the ground next to the wearer's bare legs.",
+          "mechanisms": [
+            "M10:Literalization",
+            "M03:Contradiction",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M19:Embedded utility",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "partially (visual flat-lay gag is immediately readable; sincere narration sharpens)",
+          "shot_count": 2,
+          "product_categories": [
+            "full head-to-toe sets",
+            "loungewear",
+            "multi-pocket outerwear",
+            "layered outfits"
+          ],
+          "use_when": [
+            "showcasing 4–6 coordinated items in one video",
+            "brand wants organic phone realism",
+            "demonstrating functional features like pocket capacity or layering"
+          ],
+          "avoid_when": [
+            "brand requires strict modesty/no implied undress (use pocket-inventory or full-size-run variant instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF03,SF06,SF08",
+          "reason_for_retrieval": "primary intent route: product_showcase -> FR06; prompt terms: showcase (+1.1); use-case fit: like (+0.7); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 6.207,
+          "intent_matches": [
+            "showcase products or a collection without a conventional lookbook"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "two-tier-slogan-garment-find",
+          "recipe_id": "FR05",
+          "name": "Graphic Tee Thrift Find — The Lion Does What The Lion Wants",
+          "short_description": "A graphic garment on a rack uses large bold typography for a tough setup and smaller parenthetical text for a relationship-subverting punchline.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M08:Identity signaling",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI01",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "graphic tees",
+            "caps",
+            "tote bags",
+            "slogan hoodies",
+            "printed inner labels"
+          ],
+          "use_when": [
+            "brand sells graphic/slogan apparel",
+            "testing slogan demand before bulk production",
+            "wanting immediate product visibility with high tag/save potential"
+          ],
+          "avoid_when": [
+            "garments are plain/unprinted",
+            "slogan relies on trademarked quotes"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF07,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: product_showcase -> FR05; catalog fit: shirt (+0.8); brand context (+0.2).",
+          "score": 3.5,
+          "intent_matches": [
+            "showcase products or a collection without a conventional lookbook"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "stealth-capture-gallery-drop-teaser",
+          "recipe_id": "FR07",
+          "name": "Sneaky Outfit Photo Skit into KX Coming Soon Drop Teaser",
+          "short_description": "A wordless skit about faking a phone call to secretly photograph someone's outfit uses the phone's photo gallery for product close-ups before ending on a drop teaser.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M13:Pattern interruption",
+            "M04:Bait-and-switch / Trojan format",
+            "M19:Embedded utility",
+            "M12:Aspiration"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "yes (completely wordless visual narrative)",
+          "shot_count": 5,
+          "product_categories": [
+            "streetwear tops",
+            "jackets",
+            "sneakers",
+            "hoodies",
+            "upcoming drop pieces"
+          ],
+          "use_when": [
+            "teasing an upcoming drop or pre-launch signup",
+            "targeting international/multilingual audiences without voice-over",
+            "showing garment details organically via phone screen"
+          ],
+          "avoid_when": [
+            "filming unconsented strangers in public"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF04,SF08,SF09",
+          "reason_for_retrieval": "prompt terms: showcase (+1.1); use-case fit: without (+0.7); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 3.082,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "slogan-01",
+      "prompt": "Make a video around our graphic tee with the slogan on it.",
+      "expected_recipes": [
+        "FR05"
+      ],
+      "ranked_recipes": [
+        "FR05",
+        "FR03",
+        "FR01",
+        "FR12",
+        "FR02"
+      ],
+      "ranked_format_ids": [
+        "two-tier-slogan-garment-find",
+        "single-image-identity-metaphor-meme",
+        "pov-couple-argument-animated-sketch",
+        "single-take-oversized-proportion-gag",
+        "role-mapped-caught-wearing-reveal"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "two-tier-slogan-garment-find",
+          "recipe_id": "FR05",
+          "name": "Graphic Tee Thrift Find — The Lion Does What The Lion Wants",
+          "short_description": "A graphic garment on a rack uses large bold typography for a tough setup and smaller parenthetical text for a relationship-subverting punchline.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M08:Identity signaling",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI01",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "graphic tees",
+            "caps",
+            "tote bags",
+            "slogan hoodies",
+            "printed inner labels"
+          ],
+          "use_when": [
+            "brand sells graphic/slogan apparel",
+            "testing slogan demand before bulk production",
+            "wanting immediate product visibility with high tag/save potential"
+          ],
+          "avoid_when": [
+            "garments are plain/unprinted",
+            "slogan relies on trademarked quotes"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF07,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: slogan_garment -> FR05; prompt terms: graphic, slogan, tee (+6.0); use-case fit: graphic, slogan (+2.5); description fit (+0.5); catalog fit: shirt (+0.8); brand context (+0.2); avoid-when conflict: plain, slogan (-3.0).",
+          "score": 16.0,
+          "intent_matches": [
+            "graphic tee or slogan garment whose print is the joke"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "supporting intent route: slogan_garment -> FR03; audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 3.725,
+          "intent_matches": [
+            "graphic tee or slogan garment whose print is the joke"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 2.45,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 2.4,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "delivery-01",
+      "prompt": "Make a funny video about the moment a new clothing order arrives.",
+      "expected_recipes": [
+        "FR04"
+      ],
+      "ranked_recipes": [
+        "FR04",
+        "FR12",
+        "FR01",
+        "FR11",
+        "FR02"
+      ],
+      "ranked_format_ids": [
+        "letterboxed-pop-culture-runway-meme",
+        "single-take-oversized-proportion-gag",
+        "pov-couple-argument-animated-sketch",
+        "wearer-reactor-exaggerated-awe-edit",
+        "role-mapped-caught-wearing-reveal"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "letterboxed-pop-culture-runway-meme",
+          "recipe_id": "FR04",
+          "name": "Zoolander Valentino Runway — The Living-Room Runway",
+          "short_description": "A serious fashion-runway performance is reframed as the exaggerated way someone shows off a newly arrived clothing order at home.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M06:Deadpan delivery",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (runway + two-tier caption sufficient; beat adds rhythm)",
+          "shot_count": 6,
+          "product_categories": [
+            "new collection",
+            "outerwear",
+            "statement pieces",
+            "new arrivals",
+            "sneakers"
+          ],
+          "use_when": [
+            "brand wants to dramatize a new arrival or collection",
+            "audience responds to fashion confidence and theatrical presentation",
+            "brand can film a clear grand performance in an ordinary setting"
+          ],
+          "avoid_when": [
+            "brand has no visually distinctive garment",
+            "concept requires copyrighted runway footage",
+            "the everyday trigger cannot be communicated clearly"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: delivery_arrival -> FR04; prompt terms: arriv, cloth, new, order (+4.6); use-case fit: new (+0.7); description fit (+0.9); audience alignment (+0.4); brand context (+0.1).",
+          "score": 10.118,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: delivery_arrival -> FR12; prompt terms: cloth (+1.1); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 6.093,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "prompt terms: cloth, new (+2.3); description fit (+0.3); product category fit (+3.0); brand context (+0.1).",
+          "score": 5.621,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: delivery_arrival -> FR11; prompt terms: new (+1.1); description fit (+0.3); catalog fit: cut (+0.8).",
+          "score": 4.729,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "prompt terms: cloth (+1.1); catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 3.543,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "delivery-02",
+      "prompt": "Unboxing-style video for a customer receiving their first order.",
+      "expected_recipes": [
+        "FR04"
+      ],
+      "ranked_recipes": [
+        "FR04",
+        "FR12",
+        "FR11",
+        "FR01",
+        "FR03"
+      ],
+      "ranked_format_ids": [
+        "letterboxed-pop-culture-runway-meme",
+        "single-take-oversized-proportion-gag",
+        "wearer-reactor-exaggerated-awe-edit",
+        "pov-couple-argument-animated-sketch",
+        "single-image-identity-metaphor-meme"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "letterboxed-pop-culture-runway-meme",
+          "recipe_id": "FR04",
+          "name": "Zoolander Valentino Runway — The Living-Room Runway",
+          "short_description": "A serious fashion-runway performance is reframed as the exaggerated way someone shows off a newly arrived clothing order at home.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M06:Deadpan delivery",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (runway + two-tier caption sufficient; beat adds rhythm)",
+          "shot_count": 6,
+          "product_categories": [
+            "new collection",
+            "outerwear",
+            "statement pieces",
+            "new arrivals",
+            "sneakers"
+          ],
+          "use_when": [
+            "brand wants to dramatize a new arrival or collection",
+            "audience responds to fashion confidence and theatrical presentation",
+            "brand can film a clear grand performance in an ordinary setting"
+          ],
+          "avoid_when": [
+            "brand has no visually distinctive garment",
+            "concept requires copyrighted runway footage",
+            "the everyday trigger cannot be communicated clearly"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: delivery_arrival -> FR04; prompt terms: order (+1.3); description fit (+0.3); audience alignment (+0.4); brand context (+0.1).",
+          "score": 11.892,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: delivery_arrival -> FR12; catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 4.95,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: delivery_arrival -> FR11; catalog fit: cut (+0.8).",
+          "score": 3.3,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "prompt terms: style (+1.3); audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 2.558,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "single-01",
+      "prompt": "Make a one shot video, single clip, showing someone in an oversized jacket.",
+      "expected_recipes": [
+        "FR03",
+        "FR12"
+      ],
+      "ranked_recipes": [
+        "FR12",
+        "FR03",
+        "FR05",
+        "FR03"
+      ],
+      "ranked_format_ids": [
+        "single-take-oversized-proportion-gag",
+        "single-image-identity-metaphor-meme",
+        "two-tier-slogan-garment-find",
+        "captioned-animated-clip-wardrobe-paradox"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "prompt terms: oversiz, shot, single (+3.0); use-case fit: oversiz, shot, show (+1.9); description fit (+1.0); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 12.325,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "prompt terms: single (+1.0); use-case fit: single (+0.6); description fit (+0.2); audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 7.1,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "two-tier-slogan-garment-find",
+          "recipe_id": "FR05",
+          "name": "Graphic Tee Thrift Find — The Lion Does What The Lion Wants",
+          "short_description": "A graphic garment on a rack uses large bold typography for a tough setup and smaller parenthetical text for a relationship-subverting punchline.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M08:Identity signaling",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI01",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "graphic tees",
+            "caps",
+            "tote bags",
+            "slogan hoodies",
+            "printed inner labels"
+          ],
+          "use_when": [
+            "brand sells graphic/slogan apparel",
+            "testing slogan demand before bulk production",
+            "wanting immediate product visibility with high tag/save potential"
+          ],
+          "avoid_when": [
+            "garments are plain/unprinted",
+            "slogan relies on trademarked quotes"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF07,SF08,SF09",
+          "reason_for_retrieval": "description fit (+0.2); catalog fit: shirt (+0.8); brand context (+0.2); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 5.25,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "captioned-animated-clip-wardrobe-paradox",
+          "recipe_id": "FR03",
+          "name": "Animated Wardrobe Overflow — I Have Nothing to Wear",
+          "short_description": "A character surrounded by clothing rejects even an unusually appealing outfit, exposing that the problem is suitability or personal standards rather than supply.",
+          "mechanisms": [
+            "M03:Contradiction",
+            "M20:Offer-and-reject",
+            "M09:Escalation",
+            "M14:Label mapping",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (static quote + avalanche carry the premise)",
+          "shot_count": 1,
+          "product_categories": [
+            "capsule wardrobe",
+            "mix-and-match basics",
+            "occasionwear",
+            "comfortwear"
+          ],
+          "use_when": [
+            "brand audience recognizes wardrobe indecision",
+            "brand can dramatize a strong but rejected outfit option",
+            "concept works as a quick visual contradiction"
+          ],
+          "avoid_when": [
+            "brand cannot show a compelling offered option",
+            "the humor would shame the audience",
+            "product claims about versatility or comfort are unsupported"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "description fit (+0.2); audience alignment (+0.4); brand context (+0.2); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 4.775,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "single-02",
+      "prompt": "One continuous take only: a reaction to a friend wearing our hoodie.",
+      "expected_recipes": [
+        "FR03",
+        "FR12"
+      ],
+      "ranked_recipes": [
+        "FR12",
+        "FR03",
+        "FR05",
+        "FR03"
+      ],
+      "ranked_format_ids": [
+        "single-take-oversized-proportion-gag",
+        "single-image-identity-metaphor-meme",
+        "two-tier-slogan-garment-find",
+        "captioned-animated-clip-wardrobe-paradox"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR12; prompt terms: hoodie, take, wear (+3.0); description fit (+0.5); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 19.7,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "supporting intent route: relationship_clothing -> FR03; prompt terms: wear (+1.0); description fit (+0.2); audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 8.975,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "two-tier-slogan-garment-find",
+          "recipe_id": "FR05",
+          "name": "Graphic Tee Thrift Find — The Lion Does What The Lion Wants",
+          "short_description": "A graphic garment on a rack uses large bold typography for a tough setup and smaller parenthetical text for a relationship-subverting punchline.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M08:Identity signaling",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI01",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "graphic tees",
+            "caps",
+            "tote bags",
+            "slogan hoodies",
+            "printed inner labels"
+          ],
+          "use_when": [
+            "brand sells graphic/slogan apparel",
+            "testing slogan demand before bulk production",
+            "wanting immediate product visibility with high tag/save potential"
+          ],
+          "avoid_when": [
+            "garments are plain/unprinted",
+            "slogan relies on trademarked quotes"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF07,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: shirt (+0.8); brand context (+0.2); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 5.0,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "captioned-animated-clip-wardrobe-paradox",
+          "recipe_id": "FR03",
+          "name": "Animated Wardrobe Overflow — I Have Nothing to Wear",
+          "short_description": "A character surrounded by clothing rejects even an unusually appealing outfit, exposing that the problem is suitability or personal standards rather than supply.",
+          "mechanisms": [
+            "M03:Contradiction",
+            "M20:Offer-and-reject",
+            "M09:Escalation",
+            "M14:Label mapping",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (static quote + avalanche carry the premise)",
+          "shot_count": 1,
+          "product_categories": [
+            "capsule wardrobe",
+            "mix-and-match basics",
+            "occasionwear",
+            "comfortwear"
+          ],
+          "use_when": [
+            "brand audience recognizes wardrobe indecision",
+            "brand can dramatize a strong but rejected outfit option",
+            "concept works as a quick visual contradiction"
+          ],
+          "avoid_when": [
+            "brand cannot show a compelling offered option",
+            "the humor would shame the audience",
+            "product claims about versatility or comfort are unsupported"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "supporting intent route: relationship_clothing -> FR03; prompt terms: wear (+1.0); audience alignment (+0.4); brand context (+0.2); shot constraint satisfied: 1 <= 1 (+4.0).",
+          "score": 8.025,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "ar-couple-01",
+      "prompt": "فيديو عن صاحبتي بتسرق هدومي",
+      "expected_recipes": [
+        "FR02",
+        "FR11",
+        "FR12"
+      ],
+      "ranked_recipes": [
+        "FR12",
+        "FR02",
+        "FR11",
+        "FR03",
+        "FR01"
+      ],
+      "ranked_format_ids": [
+        "single-take-oversized-proportion-gag",
+        "role-mapped-caught-wearing-reveal",
+        "wearer-reactor-exaggerated-awe-edit",
+        "single-image-identity-metaphor-meme",
+        "pov-couple-argument-animated-sketch"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR12; catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 11.45,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR02; catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 11.4,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: relationship_clothing -> FR11; catalog fit: cut (+0.8).",
+          "score": 9.8,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "supporting intent route: relationship_clothing -> FR03; audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 3.725,
+          "intent_matches": [
+            "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "ar-drop-01",
+      "prompt": "اعمل تيزر للدروب الجديد اللي هينزل قريب",
+      "expected_recipes": [
+        "FR07",
+        "FR08",
+        "FR09"
+      ],
+      "ranked_recipes": [
+        "FR08",
+        "FR07",
+        "FR09",
+        "FR06",
+        "FR01"
+      ],
+      "ranked_format_ids": [
+        "meme-cloak-audio-pivot-restock",
+        "stealth-capture-gallery-drop-teaser",
+        "chain-interview-relay-drop-pivot",
+        "literal-fit-check-flat-lay-reveal",
+        "pov-couple-argument-animated-sketch"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "meme-cloak-audio-pivot-restock",
+          "recipe_id": "FR08",
+          "name": "Duet Bait-and-Switch Into Sweatsuit Restock Reveal",
+          "short_description": "Nine seconds of a nostalgic split-screen duet gag abruptly break on a shouted 'SIKE!' into a crisp, well-lit sweatsuit restock showcase.",
+          "mechanisms": [
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M19:Embedded utility"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (heavily audio-dependent; the pivot is an audio break)",
+          "shot_count": 5,
+          "product_categories": [
+            "sweatsuits",
+            "hoodies",
+            "wide-leg sweatpants",
+            "core restock items",
+            "outerwear"
+          ],
+          "use_when": [
+            "announcing a restock or core drop",
+            "audience suffers from ad blindness",
+            "brand can film a sharp low-fi-to-crisp visual contrast"
+          ],
+          "avoid_when": [
+            "viewer base watches predominantly muted without sound",
+            "brand lacks permission for a third-party duet clip"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR08; audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 10.975,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "stealth-capture-gallery-drop-teaser",
+          "recipe_id": "FR07",
+          "name": "Sneaky Outfit Photo Skit into KX Coming Soon Drop Teaser",
+          "short_description": "A wordless skit about faking a phone call to secretly photograph someone's outfit uses the phone's photo gallery for product close-ups before ending on a drop teaser.",
+          "mechanisms": [
+            "M16:Curiosity gap",
+            "M13:Pattern interruption",
+            "M04:Bait-and-switch / Trojan format",
+            "M19:Embedded utility",
+            "M12:Aspiration"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "yes (completely wordless visual narrative)",
+          "shot_count": 5,
+          "product_categories": [
+            "streetwear tops",
+            "jackets",
+            "sneakers",
+            "hoodies",
+            "upcoming drop pieces"
+          ],
+          "use_when": [
+            "teasing an upcoming drop or pre-launch signup",
+            "targeting international/multilingual audiences without voice-over",
+            "showing garment details organically via phone screen"
+          ],
+          "avoid_when": [
+            "filming unconsented strangers in public"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF04,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR07; audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 10.975,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "chain-interview-relay-drop-pivot",
+          "recipe_id": "FR09",
+          "name": "Street Interview Chain Bait-and-Switch for 003 Clothing Drop",
+          "short_description": "A street-interview 'pass it on' message chain mutates across five prop-holding participants until the final answer announces a clothing drop, pivoting via a scream and beat drop into a multi-outfit flat-lay.",
+          "mechanisms": [
+            "M21:Chain mutation",
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M09:Escalation",
+            "M15:Audience participation / running gag",
+            "M01:Incongruity"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (audio-dependent; the spoken chain and scream/beat pivot carry the turn)",
+          "shot_count": 10,
+          "product_categories": [
+            "streetwear drops",
+            "hoodies",
+            "zip fleece",
+            "baggy denim",
+            "sweatpants",
+            "multi-piece capsule launches"
+          ],
+          "use_when": [
+            "launching a multi-outfit streetwear drop",
+            "maximizing comment section engagement and repeat brand recognition",
+            "having 4–5 consenting participants or staff for a relay"
+          ],
+          "avoid_when": [
+            "audience watches muted",
+            "brand cannot clear participants or avoid sensitive/weapon props (use group-chat screenshot relay instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF07,SF08,SF09,SF11",
+          "reason_for_retrieval": "primary intent route: drop_launch_restock -> FR09; audience alignment (+0.4); brand context (+0.2).",
+          "score": 10.325,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "literal-fit-check-flat-lay-reveal",
+          "recipe_id": "FR06",
+          "name": "Boyfriend Outfit Flat-Lay Reveal Outside",
+          "short_description": "An earnest couple fit-check intro hard-cuts to a top-down flat-lay of every single garment laid out on the ground next to the wearer's bare legs.",
+          "mechanisms": [
+            "M10:Literalization",
+            "M03:Contradiction",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M19:Embedded utility",
+            "M09:Escalation"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "partially (visual flat-lay gag is immediately readable; sincere narration sharpens)",
+          "shot_count": 2,
+          "product_categories": [
+            "full head-to-toe sets",
+            "loungewear",
+            "multi-pocket outerwear",
+            "layered outfits"
+          ],
+          "use_when": [
+            "showcasing 4–6 coordinated items in one video",
+            "brand wants organic phone realism",
+            "demonstrating functional features like pocket capacity or layering"
+          ],
+          "avoid_when": [
+            "brand requires strict modesty/no implied undress (use pocket-inventory or full-size-run variant instead)"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF03,SF06,SF08",
+          "reason_for_retrieval": "supporting intent route: drop_launch_restock -> FR06; catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 3.35,
+          "intent_matches": [
+            "new drop, launch, teaser, or restock announcement"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "ar-delivery-01",
+      "prompt": "فيديو مضحك عن لحظة وصول الاوردر الجديد",
+      "expected_recipes": [
+        "FR04"
+      ],
+      "ranked_recipes": [
+        "FR04",
+        "FR12",
+        "FR11",
+        "FR01",
+        "FR02"
+      ],
+      "ranked_format_ids": [
+        "letterboxed-pop-culture-runway-meme",
+        "single-take-oversized-proportion-gag",
+        "wearer-reactor-exaggerated-awe-edit",
+        "pov-couple-argument-animated-sketch",
+        "role-mapped-caught-wearing-reveal"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "letterboxed-pop-culture-runway-meme",
+          "recipe_id": "FR04",
+          "name": "Zoolander Valentino Runway — The Living-Room Runway",
+          "short_description": "A serious fashion-runway performance is reframed as the exaggerated way someone shows off a newly arrived clothing order at home.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M06:Deadpan delivery",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (runway + two-tier caption sufficient; beat adds rhythm)",
+          "shot_count": 6,
+          "product_categories": [
+            "new collection",
+            "outerwear",
+            "statement pieces",
+            "new arrivals",
+            "sneakers"
+          ],
+          "use_when": [
+            "brand wants to dramatize a new arrival or collection",
+            "audience responds to fashion confidence and theatrical presentation",
+            "brand can film a clear grand performance in an ordinary setting"
+          ],
+          "avoid_when": [
+            "brand has no visually distinctive garment",
+            "concept requires copyrighted runway footage",
+            "the everyday trigger cannot be communicated clearly"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: delivery_arrival -> FR04; audience alignment (+0.4); brand context (+0.1).",
+          "score": 10.225,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: delivery_arrival -> FR12; catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 4.95,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "wearer-reactor-exaggerated-awe-edit",
+          "recipe_id": "FR11",
+          "name": "POV When Your GF Shows You Her New Outfit — Kung Fu Panda Reaction Edit",
+          "short_description": "A labelled two-shot pairs a partner's new outfit reveal with a wildly exaggerated epic reaction inside an ordinary bedroom.",
+          "mechanisms": [
+            "M18:Mock-heroic framing",
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "likely readable via POV banner and role labels ([INF] from stills)",
+          "shot_count": 2,
+          "product_categories": [
+            "occasionwear",
+            "new outfits",
+            "date-night looks",
+            "statement pieces"
+          ],
+          "use_when": [
+            "highlighting an outfit reveal for couples",
+            "driving partner @-tags",
+            "pairing a clean garment shot with an exaggerated reaction"
+          ],
+          "avoid_when": [
+            "relying on exact timing/audio specs from P09 (unknown in source)",
+            "using copyrighted animated characters"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "supporting intent route: delivery_arrival -> FR11; catalog fit: cut (+0.8).",
+          "score": 3.3,
+          "intent_matches": [
+            "delivery, arrival of new clothes, or excitement about a new garment"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 2.4,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "ar-slogan-01",
+      "prompt": "اعمل فيديو عن تيشيرت مطبوع والجملة اللي عليه هي النكتة",
+      "expected_recipes": [
+        "FR05"
+      ],
+      "ranked_recipes": [
+        "FR05",
+        "FR03",
+        "FR01",
+        "FR12",
+        "FR02"
+      ],
+      "ranked_format_ids": [
+        "two-tier-slogan-garment-find",
+        "single-image-identity-metaphor-meme",
+        "pov-couple-argument-animated-sketch",
+        "single-take-oversized-proportion-gag",
+        "role-mapped-caught-wearing-reveal"
+      ],
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "two-tier-slogan-garment-find",
+          "recipe_id": "FR05",
+          "name": "Graphic Tee Thrift Find — The Lion Does What The Lion Wants",
+          "short_description": "A graphic garment on a rack uses large bold typography for a tough setup and smaller parenthetical text for a relationship-subverting punchline.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M08:Identity signaling",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI01",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "graphic tees",
+            "caps",
+            "tote bags",
+            "slogan hoodies",
+            "printed inner labels"
+          ],
+          "use_when": [
+            "brand sells graphic/slogan apparel",
+            "testing slogan demand before bulk production",
+            "wanting immediate product visibility with high tag/save potential"
+          ],
+          "avoid_when": [
+            "garments are plain/unprinted",
+            "slogan relies on trademarked quotes"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF07,SF08,SF09",
+          "reason_for_retrieval": "primary intent route: slogan_garment -> FR05; catalog fit: shirt (+0.8); brand context (+0.2).",
+          "score": 10.0,
+          "intent_matches": [
+            "graphic tee or slogan garment whose print is the joke"
+          ],
+          "routing_role": "primary",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "supporting intent route: slogan_garment -> FR03; audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 3.725,
+          "intent_matches": [
+            "graphic tee or slogan garment whose print is the joke"
+          ],
+          "routing_role": "supporting",
+          "constraint_notes": []
+        },
+        {
+          "format_id": "pov-couple-argument-animated-sketch",
+          "recipe_id": "FR01",
+          "name": "Couple Nothing to Wear Closet Overflow Sketch",
+          "short_description": "A partner dramatically proves that a closet is full, only for the other partner to redefine the complaint as having nothing new to wear.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M03:Contradiction",
+            "M09:Escalation",
+            "M06:Deadpan delivery",
+            "M02:Exaggeration",
+            "M17:Affection / partner signaling",
+            "M11:Nostalgia",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "mostly (caption + pile + facepalm carry ~80%; spoken twist sharpens)",
+          "shot_count": 5,
+          "product_categories": [
+            "apparel",
+            "wardrobe basics",
+            "new collection",
+            "colour-variety lines"
+          ],
+          "use_when": [
+            "brand wants relatable wardrobe humor",
+            "audience includes frequent shoppers or couples",
+            "concept can show abundance and then reframe the complaint"
+          ],
+          "avoid_when": [
+            "brand needs a direct technical product demonstration",
+            "the product cannot fit naturally after the punchline"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09,SF10,SF12",
+          "reason_for_retrieval": "product category fit (+3.0); brand context (+0.1).",
+          "score": 3.05,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 2.45,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 2.4,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    },
+    {
+      "id": "broad-01",
+      "prompt": "Surprise me with something entertaining for the brand.",
+      "expected_recipes": [],
+      "ranked_recipes": [
+        "FR12",
+        "FR08",
+        "FR03",
+        "FR02",
+        "FR05"
+      ],
+      "ranked_format_ids": [
+        "single-take-oversized-proportion-gag",
+        "meme-cloak-audio-pivot-restock",
+        "single-image-identity-metaphor-meme",
+        "role-mapped-caught-wearing-reveal",
+        "two-tier-slogan-garment-find"
+      ],
+      "hit_at_1": false,
+      "hit_at_k": false,
+      "reciprocal_rank": 0.0,
+      "constraint_violations": [],
+      "retrieval_error": null,
+      "candidates": [
+        {
+          "format_id": "single-take-oversized-proportion-gag",
+          "recipe_id": "FR12",
+          "name": "Toddler in Giant Zip-Up Hoodie — Me When I Wear His Clothes",
+          "short_description": "A deadpan subject swallowed by an exaggeratedly oversized garment walks straight toward the camera in one short, uncut take.",
+          "mechanisms": [
+            "M02:Exaggeration",
+            "M06:Deadpan delivery",
+            "M14:Label mapping",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI02",
+          "works_muted": "yes (proportion + caption readable immediately)",
+          "shot_count": 1,
+          "product_categories": [
+            "oversized hoodies",
+            "heavyweight fleece",
+            "longline puffer coats",
+            "loungewear"
+          ],
+          "use_when": [
+            "brand sells genuinely oversized hoodies or outerwear",
+            "needing a 1-shot, <=8s, 1-performer production",
+            "showing drape and sleeve length visually"
+          ],
+          "avoid_when": [
+            "garment is slim-fit",
+            "using unconsented child footage"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF05,SF06,SF08,SF09",
+          "reason_for_retrieval": "use-case fit: brand (+1.2); catalog fit: hoodie, oversiz, sleeve (+2.4); brand context (+0.1).",
+          "score": 3.7,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "meme-cloak-audio-pivot-restock",
+          "recipe_id": "FR08",
+          "name": "Duet Bait-and-Switch Into Sweatsuit Restock Reveal",
+          "short_description": "Nine seconds of a nostalgic split-screen duet gag abruptly break on a shouted 'SIKE!' into a crisp, well-lit sweatsuit restock showcase.",
+          "mechanisms": [
+            "M04:Bait-and-switch / Trojan format",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M19:Embedded utility"
+          ],
+          "product_integration_mode": "PI04",
+          "works_muted": "no (heavily audio-dependent; the pivot is an audio break)",
+          "shot_count": 5,
+          "product_categories": [
+            "sweatsuits",
+            "hoodies",
+            "wide-leg sweatpants",
+            "core restock items",
+            "outerwear"
+          ],
+          "use_when": [
+            "announcing a restock or core drop",
+            "audience suffers from ad blindness",
+            "brand can film a sharp low-fi-to-crisp visual contrast"
+          ],
+          "avoid_when": [
+            "viewer base watches predominantly muted without sound",
+            "brand lacks permission for a third-party duet clip"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF02,SF08,SF09,SF11",
+          "reason_for_retrieval": "use-case fit: brand (+1.2); audience alignment (+0.4); catalog fit: fit (+0.8); brand context (+0.1).",
+          "score": 2.475,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "single-image-identity-metaphor-meme",
+          "recipe_id": "FR03",
+          "name": "Shrek in Pink Sequins — Wearing Non-Black Clothes",
+          "short_description": "A single deadpan image of an incongruously dressed figure observed by bystanders maps a private wardrobe comfort-zone habit into a shareable identity meme.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M01:Incongruity",
+            "M06:Deadpan delivery",
+            "M08:Identity signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "monochrome basics",
+            "all-black collections",
+            "everyday essentials",
+            "colour-pop capsules"
+          ],
+          "use_when": [
+            "brand wants high-share top-of-funnel identity resonance",
+            "audience has strong palette or silhouette habits",
+            "low-production single-frame asset is needed"
+          ],
+          "avoid_when": [
+            "brand needs direct product specs or drape proof on frame 1",
+            "caption mocks the target group"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF08,SF09,SF10",
+          "reason_for_retrieval": "use-case fit: brand (+1.2); audience alignment (+0.4); catalog fit: star (+0.8); brand context (+0.1).",
+          "score": 2.475,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "role-mapped-caught-wearing-reveal",
+          "recipe_id": "FR02",
+          "name": "POV: Your Girlfriend Starts Wearing Your Clothes — Hades Air-Herc Scene",
+          "short_description": "An observer freezes mid-rant to question a partner caught wearing their oversized/distinctive item, cutting to a garment close-up before a sheepishly confident defence.",
+          "mechanisms": [
+            "M14:Label mapping",
+            "M05:Reversal / reframing twist",
+            "M13:Pattern interruption",
+            "M11:Nostalgia",
+            "M17:Affection / partner signaling",
+            "M07:Recognition"
+          ],
+          "product_integration_mode": "PI05",
+          "works_muted": "partially (requires familiarity with scene unless recreated with clear visual/text cues)",
+          "shot_count": 3,
+          "product_categories": [
+            "footwear/slides",
+            "oversized hoodies",
+            "statement jackets",
+            "unisex basics",
+            "vintage-style tees"
+          ],
+          "use_when": [
+            "showcasing a hero garment via partner/roommate borrowing",
+            "wanting high saves and couple tagging",
+            "building a 3-shot live-action skit"
+          ],
+          "avoid_when": [
+            "brand wants to use copyrighted Disney footage",
+            "tone is angry or critical rather than affectionate"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF02,SF06,SF08,SF09",
+          "reason_for_retrieval": "catalog fit: cut, hoodie, oversiz (+2.4).",
+          "score": 2.4,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        },
+        {
+          "format_id": "two-tier-slogan-garment-find",
+          "recipe_id": "FR05",
+          "name": "Graphic Tee Thrift Find — The Lion Does What The Lion Wants",
+          "short_description": "A graphic garment on a rack uses large bold typography for a tough setup and smaller parenthetical text for a relationship-subverting punchline.",
+          "mechanisms": [
+            "M05:Reversal / reframing twist",
+            "M08:Identity signaling",
+            "M17:Affection / partner signaling"
+          ],
+          "product_integration_mode": "PI01",
+          "works_muted": "yes (100% readable muted)",
+          "shot_count": 1,
+          "product_categories": [
+            "graphic tees",
+            "caps",
+            "tote bags",
+            "slogan hoodies",
+            "printed inner labels"
+          ],
+          "use_when": [
+            "brand sells graphic/slogan apparel",
+            "testing slogan demand before bulk production",
+            "wanting immediate product visibility with high tag/save potential"
+          ],
+          "avoid_when": [
+            "garments are plain/unprinted",
+            "slogan relies on trademarked quotes"
+          ],
+          "rights_summary": "reuse_footage=False, reuse_audio=False, safety=SF01,SF07,SF08,SF09",
+          "reason_for_retrieval": "use-case fit: brand (+1.2); catalog fit: shirt (+0.8); brand context (+0.2).",
+          "score": 2.25,
+          "intent_matches": [],
+          "routing_role": null,
+          "constraint_notes": []
+        }
+      ]
+    }
+  ]
+}

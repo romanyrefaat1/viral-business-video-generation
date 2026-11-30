@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "description": "Human-reviewable retrieval acceptance cases. Expected recipe groups are routing targets, not claims about virality or guaranteed best creative choices.",
+  "cases": [
+    {"id": "wardrobe-01", "prompt": "Make a funny video about having too many hoodies and nothing to wear.", "expected_recipes": ["FR01", "FR03"], "expect_single_shot": false},
+    {"id": "wardrobe-02", "prompt": "A relatable wardrobe complaint that ends with a clever redefinition.", "expected_recipes": ["FR01", "FR03"], "expect_single_shot": false},
+    {"id": "couple-01", "prompt": "A relatable video about my girlfriend stealing my hoodie.", "expected_recipes": ["FR02", "FR11", "FR12"], "expect_single_shot": false},
+    {"id": "couple-02", "prompt": "Make a video couples will send each other about sharing clothes.", "expected_recipes": ["FR02", "FR11", "FR12"], "expect_single_shot": false},
+    {"id": "drop-01", "prompt": "We're dropping a new hoodie collection on Friday. Make a teaser.", "expected_recipes": ["FR07", "FR08", "FR09"], "expect_single_shot": false},
+    {"id": "drop-02", "prompt": "Our best-selling jacket is restocking this weekend. Create a restock announcement.", "expected_recipes": ["FR07", "FR08", "FR09"], "expect_single_shot": false},
+    {"id": "drop-03", "prompt": "Announce our limited summer capsule coming soon without showing it fully.", "expected_recipes": ["FR07", "FR08", "FR09"], "expect_single_shot": false},
+    {"id": "showcase-01", "prompt": "Show our new collection in a fast montage with captions.", "expected_recipes": ["FR06", "FR10"], "expect_single_shot": false},
+    {"id": "showcase-02", "prompt": "Showcase our unisex pieces without it feeling like a lookbook.", "expected_recipes": ["FR06", "FR10"], "expect_single_shot": false},
+    {"id": "slogan-01", "prompt": "Make a video around our graphic tee with the slogan on it.", "expected_recipes": ["FR05"], "expect_single_shot": false},
+    {"id": "delivery-01", "prompt": "Make a funny video about the moment a new clothing order arrives.", "expected_recipes": ["FR04"], "expect_single_shot": false},
+    {"id": "delivery-02", "prompt": "Unboxing-style video for a customer receiving their first order.", "expected_recipes": ["FR04"], "expect_single_shot": false},
+    {"id": "single-01", "prompt": "Make a one shot video, single clip, showing someone in an oversized jacket.", "expected_recipes": ["FR03", "FR12"], "expect_single_shot": true},
+    {"id": "single-02", "prompt": "One continuous take only: a reaction to a friend wearing our hoodie.", "expected_recipes": ["FR03", "FR12"], "expect_single_shot": true},
+    {"id": "ar-couple-01", "prompt": "فيديو عن صاحبتي بتسرق هدومي", "expected_recipes": ["FR02", "FR11", "FR12"], "expect_single_shot": false},
+    {"id": "ar-drop-01", "prompt": "اعمل تيزر للدروب الجديد اللي هينزل قريب", "expected_recipes": ["FR07", "FR08", "FR09"], "expect_single_shot": false},
+    {"id": "ar-delivery-01", "prompt": "فيديو مضحك عن لحظة وصول الاوردر الجديد", "expected_recipes": ["FR04"], "expect_single_shot": false},
+    {"id": "ar-slogan-01", "prompt": "اعمل فيديو عن تيشيرت مطبوع والجملة اللي عليه هي النكتة", "expected_recipes": ["FR05"], "expect_single_shot": false},
+    {"id": "broad-01", "prompt": "Surprise me with something entertaining for the brand.", "expected_recipes": [], "expect_single_shot": false}
+  ]
+}

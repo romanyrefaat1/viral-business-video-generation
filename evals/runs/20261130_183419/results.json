@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "created": "2026-11-30T18:34:19+00:00",
+    "brand": "go-native",
+    "pipeline_model": "qwen3:8b",
+    "judge_model": "qwen3:8b",
+    "judge_enabled": true
+  },
+  "metrics": {
+    "n": 1,
+    "crashed": 1,
+    "mean_score": 0.0,
+    "mean_det": 0.0,
+    "mean_judge": null,
+    "pipeline_validator_pass_rate": null,
+    "distinct_primary_recipes": 0,
+    "title_unique_rate": null,
+    "mean_seconds": null,
+    "check_rates": {},
+    "judge_rates": {}
+  },
+  "items": [
+    {
+      "id": "drop-1",
+      "prompt": "We're dropping a new hoodie collection on Friday. Make a teaser.",
+      "tags": [
+        "drop"
+      ],
+      "expect": {
+        "recipes": [
+          "FR07",
+          "FR08",
+          "FR09"
+        ]
+      },
+      "error": "ValueError: Storyboard has 4 scenes but the accepted strategy planned 5.",
+      "seconds": 857.4,
+      "checks": [],
+      "judge": [],
+      "det_score": 0.0,
+      "judge_score": null,
+      "score": 0.0,
+      "format_ids": [],
+      "recipe_ids": [],
+      "title": "",
+      "core_idea": "",
+      "captions": [],
+      "validator_passed": null,
+      "attempts": null
+    }
+  ]
+}

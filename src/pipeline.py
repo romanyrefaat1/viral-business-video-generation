@@ -63,12 +63,15 @@ def run_creative_pipeline(
     feedback: list[str] | None = None
     blueprint: VideoBlueprint | None = None
     audit: CreativeAuditResult | None = None
+    strategy_plan = None  # plan once; keep it fixed across validator revisions
 
     for attempt in range(1, max_revisions + 2):
         blueprint = generate_video_blueprint(
             context=director_context,
             revision_feedback=feedback,
+            strategy_plan=strategy_plan,
         )
+        strategy_plan = blueprint.creative_strategy
         audit = validate_blueprint(
             loader=loader,
             profile=profile,

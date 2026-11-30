@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.1",
+  "description": "Intent-to-recipe routing hints with English and Egyptian Arabic phrase triggers. Primary recipes are not automatic answers; they are higher-priority retrieval candidates.",
+  "routes": [
+    {
+      "id": "wardrobe_humour",
+      "intent": "wardrobe complaint, no suitable clothes, redefinition, or everyday wardrobe humour",
+      "recipes": ["FR01", "FR03"],
+      "supporting": ["FR04", "FR12"],
+      "triggers": {
+        "strong": ["nothing to wear", "no suitable clothes", "too many clothes and nothing to wear", "nothing fits", "مفيش حاجة البسها", "مش لاقي حاجة البسها", "الدولاب مليان", "كل الهدوم عندي"],
+        "weak": ["wardrobe", "closet", "outfit problem", "هدوم", "ملابس", "الدولاب"]
+      },
+      "avoid": "Do not force a product showcase unless the product has a genuine role in the redefinition."
+    },
+    {
+      "id": "relationship_clothing",
+      "intent": "partner or roommate wearing or borrowing someone's clothes; shareable relationship skit",
+      "recipes": ["FR02", "FR11", "FR12"],
+      "supporting": ["FR03"],
+      "triggers": {
+        "strong": ["girlfriend stealing my hoodie", "boyfriend wearing my clothes", "partner borrowing clothes", "stealing my hoodie", "friend wearing my hoodie", "friend wearing our hoodie", "reaction to a friend wearing", "sharing clothes", "صاحبتي بتسرق هدومي", "حبيبي لابس هدومي", "خطيبي بياخد هدومي", "مراتي بتاخد هدومي", "جوزي بيلبس هدومي"],
+        "weak": ["couple", "boyfriend", "girlfriend", "partner", "roommate", "friend wearing", "صاحبتي", "حبيبي", "خطيبي", "مراتي", "جوزي"]
+      },
+      "avoid": "Do not use role labels unless the wearer and reactor roles are visually distinct."
+    },
+    {
+      "id": "drop_launch_restock",
+      "intent": "new drop, launch, teaser, or restock announcement",
+      "recipes": ["FR07", "FR08", "FR09"],
+      "supporting": ["FR10", "FR06"],
+      "triggers": {
+        "strong": ["new drop", "drop teaser", "dropping", "dropping a new", "restock", "coming soon", "launch announcement", "collection teaser", "limited capsule", "دروب جديد", "الدروب الجديد", "تيزر", "ريستوك", "قريبا", "قريباً", "هينزل قريب", "ينزل قريب", "نزول الكولكشن", "اطلاق المجموعة"],
+        "weak": ["launch", "release", "drop", "teaser", "restock announcement", "dropping", "نزول", "كولكشن جديد"]
+      },
+      "avoid": "A logo reveal alone is not a complete entertainment concept; make the product and brand reveal intentional."
+    },
+    {
+      "id": "product_showcase",
+      "intent": "showcase products or a collection without a conventional lookbook",
+      "recipes": ["FR06", "FR10"],
+      "supporting": ["FR05"],
+      "triggers": {
+        "strong": ["show our collection", "collection montage", "fast montage", "showcase our pieces", "without a lookbook", "without feeling like a lookbook", "try on", "اعرض الكولكشن", "عرض المجموعة", "عرض القطع", "تشكيلة جديدة"],
+        "weak": ["collection", "montage", "lookbook", "catalogue", "catalog", "pieces", "try-on", "القطع", "المجموعة"]
+      },
+      "avoid": "Do not choose a collection montage without enough distinct garments to support it."
+    },
+    {
+      "id": "slogan_garment",
+      "intent": "graphic tee or slogan garment whose print is the joke",
+      "recipes": ["FR05"],
+      "supporting": ["FR03"],
+      "triggers": {
+        "strong": ["graphic tee", "slogan tee", "text on shirt", "printed t shirt", "the print is the joke", "جملة على التيشيرت", "تيشيرت مطبوع", "طبعة التيشيرت"],
+        "weak": ["slogan", "graphic shirt", "shirt print", "print on the shirt", "تيشيرت جرافيك", "طبعة"]
+      },
+      "avoid": "Do not bury the print in a small or cluttered shot."
+    },
+    {
+      "id": "delivery_arrival",
+      "intent": "delivery, arrival of new clothes, or excitement about a new garment",
+      "recipes": ["FR04"],
+      "supporting": ["FR11", "FR12"],
+      "triggers": {
+        "strong": ["unboxing", "order arrived", "package arrived", "new clothes arrived", "opening my order", "first order", "الاوردر وصل", "الطلب وصل", "فتح الاوردر", "فتح الطلب", "وصلت الطلبية", "وصول الاوردر", "لحظة وصول الاوردر"],
+        "weak": ["delivery", "package", "parcel", "order", "unbox", "اوردر", "طلبية", "باكدج"]
+      },
+      "avoid": "Keep both the mundane trigger and the exaggerated treatment visible."
+    }
+  ]
+}

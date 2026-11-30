@@ -1,0 +1,429 @@
+{
+  "schema_version": "1.0",
+  "cards": [
+    {
+      "id": "TC01",
+      "name": "Format and Mechanism Fidelity",
+      "purpose": "Determine whether the concept preserves the selected format's essential creative mechanism rather than borrowing its surface aesthetics.",
+      "primary_question": "Would the selected format still be recognizable from its narrative logic if the wardrobe, characters, location, and styling were changed?",
+      "score_guide": {
+        "4": "All recipe invariants are present; substitutions preserve their function; no invalidating change is present.",
+        "3": "The main mechanism works; one secondary invariant is weak or underspecified, without breaking comprehension.",
+        "2": "The concept borrows the format's surface but only partially preserves the mechanism, or combines recipes without a clear primary/supporting relationship.",
+        "1": "A key invariant is missing or contradicted; the source format is mostly a visual reference rather than a working structure.",
+        "0": "The selected format is misidentified, its central mechanism is absent, or an explicit invalidator destroys the format."
+      },
+      "must_check": [
+        "Identify one primary recipe and any explicitly subordinate supporting recipe.",
+        "Retrieve the recipe's essential invariants, replaceable variables, and invalidating changes.",
+        "Map each essential invariant to a concrete scene, caption, action, or audio beat.",
+        "Check that substitutions preserve the function of the original element, not merely its appearance.",
+        "Check that incompatible mechanisms are not stacked into one short video."
+      ],
+      "red_flags": [
+        "Recipe ID cited but its essential sequence is missing.",
+        "Two comedic engines compete for attention without a clear hierarchy.",
+        "A required reveal, role mapping, redefinition, chain link, visual contradiction, or beat pivot is absent.",
+        "A defining mechanic is replaced with a generic gag that does not serve the same function."
+      ],
+      "source_grounding": {
+        "recipes": [
+          "FR01",
+          "FR02",
+          "FR03",
+          "FR04",
+          "FR05",
+          "FR06",
+          "FR07",
+          "FR08",
+          "FR09",
+          "FR10",
+          "FR11",
+          "FR12"
+        ],
+        "posts": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P13"
+        ],
+        "examples": [
+          "FR04 requires an ordinary trigger, grand treatment, confident performance, and rhythm-aware payoff; an unrelated trip is not a substitute for the final flourish.",
+          "FR02 requires an interrupted observer flow, pause, garment reveal, and confident or sheepish defence; simply showing two people in a jacket is insufficient.",
+          "FR08 requires a complete first joke, a fast pivot, and a product payoff; an empty first block followed by a logo is not a successful bait-and-switch."
+        ],
+        "evidence_note": "Source analyses distinguish essential elements from replaceable styling. A source's observed execution is not automatically the only valid adaptation."
+      },
+      "judge_output": {
+        "required_fields": [
+          "score",
+          "verdict",
+          "evidence",
+          "missing_invariants",
+          "invalidators",
+          "confidence"
+        ],
+        "evidence_rule": "Quote or identify exact output fields/scenes supporting every claimed invariant. Do not award credit because a recipe ID merely appears in references.",
+        "unknown_rule": "If the selected recipe contract is unavailable, return confidence=low and do not invent its invariants."
+      }
+    },
+    {
+      "id": "TC02",
+      "name": "Audience Recognition and Situation Specificity",
+      "purpose": "Judge whether the idea is built around a recognizable lived situation for the target audience, not a generic demographic label.",
+      "primary_question": "Can the target viewer recognize the specific moment, tension, habit, or social dynamic before being asked to care about the brand?",
+      "score_guide": {
+        "4": "A precise, recognizable situation with audience-specific behavior or context; the joke works without marketing explanation.",
+        "3": "Relatable and clear, though one detail could be more distinctive or better grounded.",
+        "2": "The situation is broadly relatable but generic; the target audience is mostly asserted rather than demonstrated.",
+        "1": "The audience label is pasted onto an otherwise generic scenario, or the social dynamic is unclear.",
+        "0": "The concept is irrelevant or alienating to the stated audience, or relies on stereotypes or unsupported assumptions."
+      },
+      "must_check": [
+        "Identify the exact everyday situation, not only an age, country, or interest group.",
+        "Check whether the first two seconds establish a recognizable context.",
+        "Check whether the social relationship and character roles are immediately legible.",
+        "Use local or cultural details only when grounded in the business profile, brief, or supplied research.",
+        "Separate observed audience evidence from inferred or hypothetical sharing behavior."
+      ],
+      "red_flags": [
+        "Why-it-works repeats 'young adults in Egypt' without a specific lived situation.",
+        "A family, sibling, couple, or campus dynamic is named but never affects the joke.",
+        "The concept depends on a stereotype or assumes every Egyptian viewer shares one experience.",
+        "Comment counts or engagement metrics are treated as proof of why the post worked."
+      ],
+      "source_grounding": {
+        "recipes": [
+          "FR01",
+          "FR02",
+          "FR03",
+          "FR04",
+          "FR06",
+          "FR11",
+          "FR12"
+        ],
+        "posts": [
+          "P01",
+          "P03",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P13"
+        ],
+        "examples": [
+          "P01's wardrobe complaint is made legible by the visible clothing abundance and the short 'nothing new' reframe.",
+          "P09's role labels turn a simple outfit reveal into a recognizable wearer/reactor relationship.",
+          "P13's interview chain depends on a causal relay between people; a random group of strangers is not enough."
+        ],
+        "evidence_note": "Audience interpretations in the source analyses are often [INF] or [HYP]. Do not upgrade them to observed facts."
+      },
+      "judge_output": {
+        "required_fields": [
+          "score",
+          "verdict",
+          "situation",
+          "audience_connection",
+          "unsupported_assumptions",
+          "confidence"
+        ],
+        "evidence_rule": "Point to the exact situation and the behavior that makes it recognizable. Generic audience descriptions do not count as evidence.",
+        "unknown_rule": "If local relevance is asserted but no concrete local behavior is supplied, mark that aspect unverified rather than inventing cultural detail."
+      }
+    },
+    {
+      "id": "TC03",
+      "name": "Hook, Narrative and Retention Logic",
+      "purpose": "Assess whether the video earns attention, progresses, and pays off within its stated duration.",
+      "primary_question": "Does every beat create comprehension, curiosity, escalation, reveal, or payoff—and does the timeline actually fit?",
+      "score_guide": {
+        "4": "The premise is legible immediately; the sequence escalates cleanly; timings fit; the payoff lands and the ending is intentional.",
+        "3": "Clear and workable, with a minor pacing or transition weakness.",
+        "2": "The premise is understandable but the middle is repetitive, rushed, or weakly connected to the payoff.",
+        "1": "Several beats are filler, the viewer must infer missing logic, or the timing makes the plan impractical.",
+        "0": "The hook is unclear, the sequence is incoherent, or a scene starts/ends outside the video duration."
+      },
+      "must_check": [
+        "Opening frame: what is visible, what moves, and what text/audio is present?",
+        "Premise comprehension: is the situation understandable within roughly two seconds, or is audio intentionally essential?",
+        "Each scene has a distinct narrative function; avoid redundant setup and explanatory captions.",
+        "Scene timestamps are ordered, cover a plausible duration, and do not start at or after the declared end.",
+        "The ending delivers a payoff, product reveal, CTA, or deliberate loop—not a second unrelated joke."
+      ],
+      "red_flags": [
+        "A 9-second video has a scene beginning at 0:09.",
+        "A setup, reaction, accident, recovery, pose, and CTA are crammed into a few seconds without a credible edit plan.",
+        "Captions narrate or explain actions that the viewer can already see.",
+        "The middle repeats the same visual information without escalation.",
+        "An audio-dependent format is described as fully understandable muted without explaining the contradiction."
+      ],
+      "source_grounding": {
+        "recipes": [
+          "FR01",
+          "FR03",
+          "FR04",
+          "FR06",
+          "FR07",
+          "FR08",
+          "FR09",
+          "FR10",
+          "FR11",
+          "FR12"
+        ],
+        "posts": [
+          "P01",
+          "P02",
+          "P08",
+          "P10",
+          "P11",
+          "P12",
+          "P13"
+        ],
+        "examples": [
+          "P02's short runway edit uses a simple trigger, escalating performance, beat-aware payoff, and reported loop.",
+          "P10's sequence delays the brand card until the silent skit, phone gallery, caught beat, and vanish are complete.",
+          "P11's pivot must happen quickly and lead to a real product showcase, not a slow transition."
+        ],
+        "evidence_note": "Observed timestamps and inferred retention explanations must remain distinct. A format recipe can suggest pacing, but the generated plan must still be internally timed."
+      },
+      "judge_output": {
+        "required_fields": [
+          "score",
+          "verdict",
+          "hook_comprehension",
+          "beat_functions",
+          "timing_issues",
+          "payoff",
+          "confidence"
+        ],
+        "evidence_rule": "Reference specific scene timestamps and content. Do not give a high score based only on the declared duration or a 'strong hook' claim.",
+        "unknown_rule": "When the output gives timestamps without scene end times, infer duration only if the schema's timing convention supports it; otherwise flag ambiguity."
+      }
+    },
+    {
+      "id": "TC04",
+      "name": "Comedy Mechanism and Payoff",
+      "purpose": "Judge whether there is an actual joke, contrast, reversal, or visual payoff—and whether the execution lets it land.",
+      "primary_question": "Can the central comedic mechanism be explained in one sentence, and does the video visibly deliver it?",
+      "score_guide": {
+        "4": "One strong, understandable comedic engine; the setup creates an expectation and the payoff changes or sharpens it.",
+        "3": "The joke works, but one line or beat slightly over-explains or weakens the timing.",
+        "2": "There is a premise but the payoff is predictable, thin, or dependent on an extra explanation.",
+        "1": "The concept mainly describes a product, an outfit, or a person posing; no clear joke is delivered.",
+        "0": "The joke contradicts itself, is incomprehensible, or the added gag actively destroys the intended mechanism."
+      },
+      "must_check": [
+        "State the joke in one sentence without mentioning the source post or format name.",
+        "Identify the audience expectation, the disruption, and the payoff.",
+        "Check emotional/register consistency: deadpan should not suddenly wink; mock-heroic should remain committed.",
+        "Check whether captions clarify the setup or explain the punchline.",
+        "Remove any gag that does not strengthen the same central engine."
+      ],
+      "red_flags": [
+        "The punchline is just 'look at this product' or 'this person is wearing it'.",
+        "The plan adds slapstick, a reaction cutaway, and a final slogan without a causal relationship.",
+        "Deadpan is paired with exaggerated narrator captions that tell viewers how to react.",
+        "The stated role mapping does not match who performs the action."
+      ],
+      "source_grounding": {
+        "recipes": [
+          "FR01",
+          "FR02",
+          "FR03",
+          "FR04",
+          "FR05",
+          "FR08",
+          "FR09",
+          "FR11",
+          "FR12"
+        ],
+        "posts": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P09",
+          "P11",
+          "P13"
+        ],
+        "examples": [
+          "P01's payoff is the calm redefinition 'nothing new' after visible abundance; additional unrelated slapstick is unnecessary.",
+          "P05 makes the garment's two-tier slogan the joke; a caption that explains the slogan weakens the reading path.",
+          "P09 uses an outsized reaction mapped to a comparatively ordinary outfit reveal."
+        ],
+        "evidence_note": "A concept can be entertaining without using one of the source's exact jokes. Judge the mechanism and payoff, not resemblance."
+      },
+      "judge_output": {
+        "required_fields": [
+          "score",
+          "verdict",
+          "one_sentence_joke",
+          "setup_expectation",
+          "disruption",
+          "payoff",
+          "contradictions",
+          "confidence"
+        ],
+        "evidence_rule": "Quote the actual payoff or describe the exact visual event that produces it. Do not accept 'funny', 'relatable', or 'mock-heroic' as proof.",
+        "unknown_rule": "If the output never states or depicts a payoff, do not invent one from its title."
+      }
+    },
+    {
+      "id": "TC05",
+      "name": "Product Integration and Brand Truth",
+      "purpose": "Evaluate whether the actual product is visible, truthful, and meaningfully connected to the creative idea.",
+      "primary_question": "Would the video still work the same way if the brand's product were replaced by any unrelated garment?",
+      "score_guide": {
+        "4": "The exact product has a clear on-screen role in the joke or showcase; it is visible long enough to understand; all claims are verified.",
+        "3": "Product integration is natural and visually clear, but its role in the central mechanism could be stronger.",
+        "2": "The product is present but mostly decorative, briefly named, or weakly tied to the payoff.",
+        "1": "The product is practically invisible or the concept is an unrelated joke with a brand name attached.",
+        "0": "The plan invents material/fit/quality/scarcity/discount claims, misrepresents the SKU, or fails to show the product when the objective requires it."
+      },
+      "must_check": [
+        "Name the precise item from the current business profile/catalog; do not expand one SKU into an invented collection.",
+        "Identify the exact scene, duration, framing, and action that make the product legible.",
+        "Distinguish product-as-joke, product-as-proof, product-as-showcase, and delayed drop reveal.",
+        "Check every claim against verified profile facts; absence of evidence means the claim is not verified.",
+        "Prefer real footage when accurate garment appearance, fit, logo, or construction matters."
+      ],
+      "red_flags": [
+        "The plan says 'suit collection' when the profile only verifies one oversized jacket.",
+        "The product is named in rationale but never intentionally shown in a scene.",
+        "The garment is merely worn during an unrelated joke.",
+        "The plan invents a premium fabric, heavyweight construction, exact fit, limited stock, discount, or benefit.",
+        "A delayed reveal hides both the product and brand identity without a justified launch objective."
+      ],
+      "source_grounding": {
+        "recipes": [
+          "FR05",
+          "FR06",
+          "FR07",
+          "FR08",
+          "FR09",
+          "FR10",
+          "FR11",
+          "FR12"
+        ],
+        "posts": [
+          "P05",
+          "P08",
+          "P10",
+          "P11",
+          "P12",
+          "P13"
+        ],
+        "examples": [
+          "FR05 makes the printed garment itself the joke, so the text must remain legible.",
+          "FR10 uses a visible stack and repeated on-body cuts to showcase a real collection; it needs enough actual garments.",
+          "FR07 and FR08 use product galleries or showcase blocks as part of a delayed brand/drop reveal."
+        ],
+        "evidence_note": "Several source posts are entertainment-first and have no original brand-owned product demonstration. Brand integrations in those cases are adaptation hypotheses, not observed source behavior."
+      },
+      "judge_output": {
+        "required_fields": [
+          "score",
+          "verdict",
+          "product_identity",
+          "on_screen_evidence",
+          "role_in_joke",
+          "claim_audit",
+          "missing_product_proof",
+          "confidence"
+        ],
+        "evidence_rule": "Identify an actual scene and physical product detail. Repeating the product name in product_integration_strategy is not proof of screen presence.",
+        "unknown_rule": "When catalog facts are unavailable, mark product claims unverified. Do not infer SKU attributes from brand positioning."
+      }
+    },
+    {
+      "id": "TC06",
+      "name": "Originality, Brand Fit and Production Feasibility",
+      "purpose": "Ensure the output is an original, brand-appropriate concept that a real creator can safely produce.",
+      "primary_question": "Is this a genuinely new execution with an honest relationship to the brand, and can the specified team actually shoot it?",
+      "score_guide": {
+        "4": "Changes at least three meaningful concept axes from the references, suits the brand, uses original/permissioned assets, and has realistic production requirements.",
+        "3": "Original and feasible overall, with one minor resource, rights, or brand-fit ambiguity.",
+        "2": "Some adaptation is present, but it remains close to the reference or has production assumptions that need resolution.",
+        "1": "Mostly a noun-swapped recreation, impractical for the brand, or weakly aligned with its audience/tone.",
+        "0": "Copies protected characters/footage/audio, proposes unsafe or non-consensual filming, materially misrepresents the brand, or cannot realistically be produced."
+      },
+      "must_check": [
+        "Compare the output with cited sources across situation, characters/relationship, comedic set-piece, exact twist/punchline, and garment role.",
+        "Require at least three changed axes for an L2/L3 adaptation where the system's originality policy says so.",
+        "Check that original footage/audio or appropriately licensed platform assets are used; do not reproduce third-party clips.",
+        "Check cast, location, props, camera positions, wardrobe, and editing requirements against an ordinary brand creator's resources.",
+        "Check consent, adult performers, non-covert filming, body-inclusive treatment, and no unsafe or sensitive-tragedy jokes.",
+        "Check voice and visual style against the actual brand profile, not generic 'modern streetwear' filler."
+      ],
+      "red_flags": [
+        "Only names, garments, or dialogue are changed while the original set-piece and punchline remain.",
+        "The plan requests a recognizable copyrighted character, film clip, or creator footage/audio.",
+        "A 'secret photo' or candid concept implies filming a non-consenting person.",
+        "The plan depends on expensive extras, locations, or props not justified by the objective.",
+        "Brand fit is asserted without reference to the supplied brand voice, products, or audience."
+      ],
+      "source_grounding": {
+        "recipes": [
+          "FR01",
+          "FR02",
+          "FR03",
+          "FR04",
+          "FR05",
+          "FR06",
+          "FR07",
+          "FR08",
+          "FR09",
+          "FR10",
+          "FR11",
+          "FR12"
+        ],
+        "posts": [
+          "P01",
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P08",
+          "P09",
+          "P10",
+          "P11",
+          "P12",
+          "P13"
+        ],
+        "examples": [
+          "P10's source execution uses a covert-photo premise, but the adaptation guidance requires consenting participants.",
+          "P11's duet cloak must not reuse a third-party clip without permission.",
+          "P09's animated character reaction should be replaced by original characters or real performers for commercial work."
+        ],
+        "evidence_note": "A format can be adapted at the level of its abstract mechanism without copying its protected source execution."
+      },
+      "judge_output": {
+        "required_fields": [
+          "score",
+          "verdict",
+          "changed_axes",
+          "rights_and_safety",
+          "production_requirements",
+          "brand_fit_evidence",
+          "confidence"
+        ],
+        "evidence_rule": "Name which concept axes changed and which remain similar. 'Original' in the blueprint field is not evidence of originality.",
+        "unknown_rule": "If the referenced original concept is unavailable for comparison, score originality as provisional and lower confidence."
+      }
+    }
+  ]
+}

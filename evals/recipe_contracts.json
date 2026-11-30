@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "description": "Compact recipe contracts distilled from Layer 2 / Layer 3 reference analysis. These describe functional invariants and invalidators; they are not scripts to copy.",
+  "recipes": [
+    {
+      "id": "FR01",
+      "name": "Redefinition Skit",
+      "posts": [
+        "P01"
+      ],
+      "hook": "POV: When [person] says [scarcity claim]… + a shouted claim.",
+      "narrative": [
+        "claim",
+        "reaction/smirk",
+        "escalated proof",
+        "calm redefinition",
+        "button"
+      ],
+      "invariants": [
+        "visible abundance",
+        "plausible redefinition",
+        "twist shorter than proof"
+      ],
+      "replaceable": [
+        "relationship",
+        "claim",
+        "redefinition",
+        "medium"
+      ],
+      "invalidators": [
+        "concession",
+        "explained twist"
+      ],
+      "production": {
+        "shots": 5,
+        "assets": "2 performers; rack/closet; abundant garments or original animation",
+        "complexity_live": 2,
+        "complexity_animation": 4
+      }
+    },
+    {
+      "id": "FR02",
+      "name": "Role-Mapped Reveal Beat",
+      "posts": [
+        "P06"
+      ],
+      "hook": "POV: [partner scenario] + role labels + an observer mid-rant.",
+      "narrative": [
+        "rant",
+        "freeze",
+        "slow question",
+        "garment cut",
+        "sheepish defence"
+      ],
+      "invariants": [
+        "interrupted flow",
+        "pause",
+        "hard cut",
+        "confident defence"
+      ],
+      "replaceable": [
+        "relationship",
+        "garment",
+        "defence line"
+      ],
+      "invalidators": [
+        "no pause",
+        "hostile tone"
+      ],
+      "production": {
+        "shots": 3,
+        "assets": "2 performers; hero garment; 3 static positions",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR03",
+      "name": "Me-When Caption over a Visual Metaphor",
+      "posts": [
+        "P04",
+        "P03"
+      ],
+      "hook": "First-person caption (how I feel when… or quoted monologue) over a deadpan, out-of-place, or abundant visual.",
+      "narrative": [
+        "single moment or one continuous clip"
+      ],
+      "invariants": [
+        "specific habit",
+        "expression matches caption",
+        "bystander gaze when conspicuousness is the feeling"
+      ],
+      "replaceable": [
+        "habit",
+        "figure",
+        "setting"
+      ],
+      "invalidators": [
+        "habit too general",
+        "figure smiles when deadpan is required"
+      ],
+      "production": {
+        "shots": 1,
+        "assets": "one original image or clip",
+        "complexity": 1
+      }
+    },
+    {
+      "id": "FR04",
+      "name": "Mock-Heroic Arrival",
+      "posts": [
+        "P02"
+      ],
+      "hook": "Two-tier caption: [trivial trigger] / [grand response] + a confident walk.",
+      "narrative": [
+        "stance",
+        "build",
+        "expression peak",
+        "flourish",
+        "loop"
+      ],
+      "invariants": [
+        "grand treatment",
+        "mundane visible environment",
+        "beat lock"
+      ],
+      "replaceable": [
+        "genre of grandness",
+        "event",
+        "music"
+      ],
+      "invalidators": [
+        "genuinely glamorous setting removes contrast",
+        "performer winks too early",
+        "ordinary trigger omitted"
+      ],
+      "production": {
+        "shots": "4–6",
+        "assets": "1–3 performers; domestic space; actual garment",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR05",
+      "name": "Two-Tier Slogan Garment Find",
+      "posts": [
+        "P05"
+      ],
+      "hook": "Readable garment print with a bold line and smaller reversal.",
+      "narrative": [
+        "single- or two-shot reading path"
+      ],
+      "invariants": [
+        "two-tier hierarchy",
+        "reversal",
+        "legibility within 2 seconds"
+      ],
+      "replaceable": [
+        "slogan",
+        "garment",
+        "location"
+      ],
+      "invalidators": [
+        "equal-size lines",
+        "trademark conflicts"
+      ],
+      "production": {
+        "shots": "1–2",
+        "assets": "printed sample; hanger; retail/rack backdrop",
+        "complexity": 1
+      }
+    },
+    {
+      "id": "FR06",
+      "name": "Literal Fit-Check",
+      "posts": [
+        "P08"
+      ],
+      "hook": "Sincere 'let me show you the whole outfit' promise.",
+      "narrative": [
+        "normal intro",
+        "hard cut",
+        "pointing list",
+        "last/most absurd item"
+      ],
+      "invariants": [
+        "sincerity",
+        "hard cut",
+        "logically implied absurd endpoint",
+        "every item shown and named"
+      ],
+      "replaceable": [
+        "items",
+        "setting"
+      ],
+      "invalidators": [
+        "winking",
+        "real or implied exposure",
+        "list too short to build"
+      ],
+      "production": {
+        "shots": 2,
+        "assets": "presenter; adult consenting covered model; 4–6 items; clean surface",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR07",
+      "name": "Candid Capture to Brand Card",
+      "posts": [
+        "P10"
+      ],
+      "hook": "Cover story visibly contradicted by an aimed camera.",
+      "narrative": [
+        "cover",
+        "capture",
+        "phone-screen gallery",
+        "caught",
+        "vanish",
+        "brand card"
+      ],
+      "invariants": [
+        "cover/real gap readable in 2 seconds",
+        "gallery close-up",
+        "caught beat",
+        "clean end card"
+      ],
+      "replaceable": [
+        "cover story",
+        "place",
+        "relationship"
+      ],
+      "invalidators": [
+        "dialogue explains gag",
+        "gallery not shown",
+        "end card arrives before entertainment completes",
+        "non-consensual capture"
+      ],
+      "production": {
+        "shots": "5–6",
+        "assets": "2 consenting adults; 2 phones; product/brand detail; clean background",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR08",
+      "name": "Meme-Cloak Pivot",
+      "posts": [
+        "P11"
+      ],
+      "hook": "First frame of a recognizable, low-stakes format—recreated in-house or used with permission.",
+      "narrative": [
+        "complete cloak joke",
+        "one-frame pivot",
+        "fit check with detail close-up",
+        "two-word callout"
+      ],
+      "invariants": [
+        "first block entertains on its own",
+        "fast pivot",
+        "legible product block",
+        "discoverable brand"
+      ],
+      "replaceable": [
+        "cloak genre",
+        "product",
+        "pivot sound",
+        "callout"
+      ],
+      "invalidators": [
+        "filler opening",
+        "slow pivot",
+        "third-party clip without permission",
+        "no product payoff"
+      ],
+      "production": {
+        "shots": "about 5",
+        "assets": "in-house cloak or permissioned material; product footage with detail shot",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR09",
+      "name": "Chain-Interview Pivot",
+      "posts": [
+        "P13"
+      ],
+      "hook": "Prompt text plus a prop-laden first respondent.",
+      "narrative": [
+        "4–5 causal links",
+        "final link answers previous prompt and plugs drop",
+        "sensory pivot",
+        "flat-lay",
+        "logo"
+      ],
+      "invariants": [
+        "causal chain",
+        "final link resolves previous prompt",
+        "sensory pivot",
+        "legible multi-item flat-lay"
+      ],
+      "replaceable": [
+        "chain medium",
+        "prompt",
+        "props"
+      ],
+      "invalidators": [
+        "broken causal chain",
+        "plug interrupts joke",
+        "only one item in showcase",
+        "consent failure"
+      ],
+      "production": {
+        "shots": "about 10",
+        "assets": "host; 4–5 consenting participants; props; 3–6 garments; flat-lay surface",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR10",
+      "name": "Stack-to-Sequence Collection",
+      "posts": [
+        "P12"
+      ],
+      "hook": "Visible folded stack + contrast text bridging an audio frame to the product.",
+      "narrative": [
+        "stack/setup around 5 seconds",
+        "8–12 quick on-body cuts",
+        "peak line"
+      ],
+      "invariants": [
+        "visible stack first",
+        "constant frame/base outfit",
+        "cuts synced to audio",
+        "enough distinct pieces to sustain montage"
+      ],
+      "replaceable": [
+        "category",
+        "audio",
+        "number of items",
+        "base outfit"
+      ],
+      "invalidators": [
+        "moving camera/base changes",
+        "late text",
+        "too few pieces",
+        "unreadable garments"
+      ],
+      "production": {
+        "shots": "1 + 8–12",
+        "assets": "8–12 real garments; tripod; constant base",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR11",
+      "name": "Wearer/Reactor Pair",
+      "posts": [
+        "P09"
+      ],
+      "hook": "POV: When [person] shows you [item] + Wearer/Me labels.",
+      "narrative": [
+        "wearer/product reveal",
+        "exaggerated reaction"
+      ],
+      "invariants": [
+        "clearly labelled roles",
+        "reaction larger than stimulus",
+        "mundane environment",
+        "real garment readable"
+      ],
+      "replaceable": [
+        "reaction style",
+        "occasion",
+        "characters"
+      ],
+      "invalidators": [
+        "equal-size reaction",
+        "missing labels",
+        "unreadable garment"
+      ],
+      "production": {
+        "shots": "at least 2",
+        "assets": "2 performers or original characters; bedroom/background plate",
+        "complexity": 2
+      }
+    },
+    {
+      "id": "FR12",
+      "name": "Single-Take Proportion Gag",
+      "posts": [
+        "P07"
+      ],
+      "hook": "First-person caption + wrong-size garment legible in frame 1.",
+      "narrative": [
+        "one uncut approach",
+        "close-up/payoff"
+      ],
+      "invariants": [
+        "proportion legible immediately",
+        "serious demeanour",
+        "single continuous take",
+        "duration at or under 8 seconds"
+      ],
+      "replaceable": [
+        "garment",
+        "motion",
+        "action failure"
+      ],
+      "invalidators": [
+        "body-shaming",
+        "mislabelled size",
+        "proportion hidden until late"
+      ],
+      "production": {
+        "shots": 1,
+        "assets": "adult performer; oversized garment; simple hallway",
+        "complexity": 1
+      }
+    }
+  ]
+}

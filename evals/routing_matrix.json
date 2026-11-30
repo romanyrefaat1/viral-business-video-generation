@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "description": "Intent-to-recipe routing hints. This is a retrieval/selection aid, not an automatic hard-coded answer.",
+  "routes": [
+    {
+      "intent": "wardrobe complaint, no suitable clothes, redefinition or everyday wardrobe humour",
+      "recipes": [
+        "FR01",
+        "FR03"
+      ],
+      "supporting": [
+        "FR04",
+        "FR12"
+      ],
+      "avoid": "Do not force a product showcase unless the product has a genuine role in the redefinition."
+    },
+    {
+      "intent": "partner or roommate wearing/borrowing someone's clothes; shareable relationship skit",
+      "recipes": [
+        "FR02",
+        "FR11",
+        "FR12"
+      ],
+      "supporting": [
+        "FR03"
+      ],
+      "avoid": "Do not use role labels unless the wearer/reactor roles are visually distinct."
+    },
+    {
+      "intent": "new drop, launch, teaser, or restock announcement",
+      "recipes": [
+        "FR07",
+        "FR08",
+        "FR09"
+      ],
+      "supporting": [
+        "FR10",
+        "FR06"
+      ],
+      "avoid": "A logo reveal alone is not a complete entertainment concept; ensure product and brand reveal are intentional."
+    },
+    {
+      "intent": "showcase products or a collection without a conventional lookbook",
+      "recipes": [
+        "FR06",
+        "FR10"
+      ],
+      "supporting": [
+        "FR05"
+      ],
+      "avoid": "Do not choose a collection montage without enough real distinct garments."
+    },
+    {
+      "intent": "graphic tee or slogan garment whose print is the joke",
+      "recipes": [
+        "FR05"
+      ],
+      "supporting": [
+        "FR03"
+      ],
+      "avoid": "Do not bury the print in a small or cluttered shot."
+    },
+    {
+      "intent": "delivery, arrival of new clothes, excitement about a new garment",
+      "recipes": [
+        "FR04"
+      ],
+      "supporting": [
+        "FR11",
+        "FR12"
+      ],
+      "avoid": "The mundane trigger and exaggerated treatment must both remain visible."
+    }
+  ]
+}
