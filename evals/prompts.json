@@ -1,0 +1,22 @@
+[
+  {"id": "vague-1", "prompt": "Make a video that you think will go viral", "tags": ["vague"], "expect": {}},
+  {"id": "vague-2", "prompt": "Surprise me with something funny for our brand", "tags": ["vague"], "expect": {}},
+  {"id": "vague-3", "prompt": "Create an entertaining TikTok promoting Go Native as the go-to spot for local Egyptian streetwear, highlighting our unisex pieces.", "tags": ["vague", "brand"], "expect": {}},
+  {"id": "drop-1", "prompt": "We're dropping a new hoodie collection on Friday. Make a teaser.", "tags": ["drop"], "expect": {"recipes": ["FR07", "FR08", "FR09"]}},
+  {"id": "drop-2", "prompt": "Our best-selling jacket is restocking this weekend. Create a restock announcement video.", "tags": ["drop", "restock"], "expect": {"recipes": ["FR07", "FR08", "FR09"]}},
+  {"id": "drop-3", "prompt": "Announce our limited summer capsule coming soon without showing it fully.", "tags": ["drop"], "expect": {"recipes": ["FR07", "FR08", "FR09"]}},
+  {"id": "couple-1", "prompt": "Make a video couples will send each other about sharing clothes.", "tags": ["couple"], "expect": {"recipes": ["FR02", "FR11", "FR12"]}},
+  {"id": "couple-2", "prompt": "A relatable video about my girlfriend stealing my hoodie.", "tags": ["couple"], "expect": {"recipes": ["FR02", "FR11", "FR12"]}},
+  {"id": "delivery-1", "prompt": "Make a funny video about the moment a new clothing order arrives.", "tags": ["delivery"], "expect": {"recipes": ["FR04"]}},
+  {"id": "delivery-2", "prompt": "Unboxing-style video for a customer receiving their first Go Native order.", "tags": ["delivery"], "expect": {"recipes": ["FR04"]}},
+  {"id": "slogan-1", "prompt": "Make a video around our graphic tee with the slogan on it.", "tags": ["slogan"], "expect": {"recipes": ["FR05"]}},
+  {"id": "single-1", "prompt": "Make a 1 shot video, single clip, showing someone in an oversized jacket.", "tags": ["single_shot"], "expect": {"single_shot": true}},
+  {"id": "single-2", "prompt": "One shot only: a reaction to a friend wearing our hoodie.", "tags": ["single_shot"], "expect": {"single_shot": true}},
+  {"id": "collection-1", "prompt": "Show our new collection in a fast montage with captions.", "tags": ["collection", "montage"], "expect": {"recipes": ["FR06", "FR10"]}},
+  {"id": "showcase-1", "prompt": "Showcase our unisex pieces without it feeling like a lookbook.", "tags": ["showcase"], "expect": {"recipes": ["FR06", "FR10"]}},
+  {"id": "wardrobe-1", "prompt": "Relatable video about having too many hoodies and nothing to wear.", "tags": ["relatable"], "expect": {}},
+  {"id": "student-1", "prompt": "Video for university students about picking an outfit for the first day of class.", "tags": ["relatable", "student"], "expect": {}},
+  {"id": "late-1", "prompt": "A funny video about trying on five outfits before going out and still running late.", "tags": ["relatable"], "expect": {}},
+  {"id": "gift-1", "prompt": "Gift idea video: what to buy a friend who only wears streetwear.", "tags": ["gift"], "expect": {}},
+  {"id": "sale-1", "prompt": "Announce a weekend sale on our oversized jackets without sounding like an ad.", "tags": ["sale"], "expect": {}}
+]
