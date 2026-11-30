@@ -1,4 +1,5 @@
 import re
+from typing import Optional
 from pydantic import BaseModel
 from src.knowledge.loader import KnowledgeLoader
 from src.models.business import BusinessProfile
@@ -14,9 +15,13 @@ STOPWORDS = {
 
 class CompactCandidate(BaseModel):
     format_id: str
+    recipe_id: Optional[str] = None
     name: str
     short_description: str
     mechanisms: list[str]
+    product_integration_mode: Optional[str] = None
+    works_muted: Optional[str] = None
+    shot_count: Optional[int] = None
     product_categories: list[str]
     use_when: list[str]
     avoid_when: list[str]
@@ -46,6 +51,31 @@ def _tokenize(text: str) -> set[str]:
     }
 
 
+def _detect_tci_intent_recipes(user_prompt: str) -> tuple[set[str], bool]:
+    """
+    Match user prompt against TCI §0.2 intent_router recipes (FR01-FR12)
+    and detect single-shot constraints.
+    """
+    p = user_prompt.lower()
+    boosted: set[str] = set()
+    single_shot = bool(
+        re.search(r"\b(1\s*shot|one\s*shot|single\s*shot|one\s*clip|1\s*clip)\b", p)
+    )
+    if single_shot:
+        boosted.update({"FR03", "FR12"})
+    if re.search(r"\b(drop|restock|launch|coming\s*soon|release|new\s*collection)\b", p):
+        boosted.update({"FR07", "FR08", "FR09"})
+    if re.search(r"\b(couple|boyfriend|girlfriend|partner|husband|wife|relationship)\b", p):
+        boosted.update({"FR02", "FR11", "FR12"})
+    if re.search(r"\b(slogan|graphic|quote\s*tee|text\s*on\s*shirt|printed\s*tee)\b", p):
+        boosted.add("FR05")
+    if re.search(r"\b(delivery|unboxing|package|parcel|order\s*arrived|mail|arrival)\b", p):
+        boosted.add("FR04")
+    if re.search(r"\b(collection|colourway|colorway|montage|try[\s-]*on|lookbook|catalogue)\b", p):
+        boosted.update({"FR06", "FR10"})
+    return boosted, single_shot
+
+
 def retrieve_candidate_formats(
     loader: KnowledgeLoader,
     profile: BusinessProfile,
@@ -53,12 +83,16 @@ def retrieve_candidate_formats(
     top_k: int = 5,
 ) -> list[CompactCandidate]:
     """
-    Phase 2: Search Layer 3 index using metadata & keyword overlap.
+    Phase 2: Search Layer 3 index using metadata, codebook labels, and TCI intent routing.
     Never opens Layer 2 or Layer 1 files.
     """
     index = loader.load_format_index()
+    codebook = index.taxonomy_codebook or {}
+    topics_cb = codebook.get("topics", {})
+    audiences_cb = codebook.get("audience_segments", {})
 
-    # Build weighted query token buckets from verified profile + prompt
+    boosted_recipes, single_shot_requested = _detect_tci_intent_recipes(user_prompt)
+
     prompt_tokens = _tokenize(user_prompt)
 
     product_tokens = _tokenize(
@@ -94,19 +128,32 @@ def retrieve_candidate_formats(
         score = 0.0
         matched_reasons: list[str] = []
 
-        # Build searchable text buckets from Layer 3 record
+        # Enrich keyword tokens with resolved codebook topic labels
+        cb_topic_text = " ".join(
+            topics_cb.get(tid, {}).get("label", "")
+            for tid in fmt.classification.topic_ids
+            if isinstance(topics_cb.get(tid), dict)
+        )
         keyword_tokens = _tokenize(
             " ".join(
                 fmt.retrieval.keywords
                 + fmt.classification.topic_tags
                 + fmt.classification.situation_tags
+                + [cb_topic_text]
             )
         )
         category_tokens = _tokenize(" ".join(fmt.product_fit.categories))
         excluded_category_tokens = _tokenize(
-            " ".join(getattr(fmt.product_fit, "excluded_categories", []) or [])
+            " ".join(fmt.product_fit.excluded_categories or [])
         )
-        fmt_audience_tokens = _tokenize(" ".join(fmt.classification.audience_tags))
+        cb_aud_text = " ".join(
+            audiences_cb.get(aid, {}).get("label", "")
+            for aid in fmt.classification.audience_ids
+            if isinstance(audiences_cb.get(aid), dict)
+        )
+        fmt_audience_tokens = _tokenize(
+            " ".join(fmt.classification.audience_tags + [cb_aud_text])
+        )
         use_when_tokens = _tokenize(" ".join(fmt.retrieval.use_when))
         avoid_when_tokens = _tokenize(" ".join(fmt.retrieval.avoid_when))
         desc_tokens = _tokenize(
@@ -160,7 +207,20 @@ def retrieve_candidate_formats(
                 f"context fit ({', '.join(sorted(general_hits)[:2])})"
             )
 
-        # 5. Penalties for avoid_when & excluded_categories conflicts
+        # 5. TCI §0.2 Recipe & Single-Shot routing
+        if fmt.recipe_id and fmt.recipe_id in boosted_recipes:
+            score += 3.0
+            matched_reasons.append(f"TCI recipe ({fmt.recipe_id})")
+
+        if single_shot_requested:
+            if fmt.production_profile.shot_count == 1:
+                score += 4.5
+                matched_reasons.append("single-shot match (shot_count=1)")
+            elif (fmt.production_profile.shot_count or 0) > 1:
+                score -= 2.5
+                matched_reasons.append("penalty: multi-shot")
+
+        # 6. Penalties for avoid_when & excluded_categories conflicts
         avoid_hits = query_core_tokens & (avoid_when_tokens | excluded_category_tokens)
         if avoid_hits:
             score -= len(avoid_hits) * 3.0
@@ -182,15 +242,20 @@ def retrieve_candidate_formats(
         scored_candidates.append(
             CompactCandidate(
                 format_id=fmt.format_id,
+                recipe_id=fmt.recipe_id,
                 name=fmt.format_name,
                 short_description=fmt.short_description,
                 mechanisms=mech_labels,
+                product_integration_mode=fmt.classification.product_integration_mode,
+                works_muted=fmt.classification.works_muted,
+                shot_count=fmt.production_profile.shot_count,
                 product_categories=fmt.product_fit.categories,
                 use_when=fmt.retrieval.use_when,
                 avoid_when=fmt.retrieval.avoid_when,
                 rights_summary=(
                     f"reuse_footage={fmt.rights_and_constraints.reuse_original_footage}, "
-                    f"reuse_audio={fmt.rights_and_constraints.reuse_original_audio}"
+                    f"reuse_audio={fmt.rights_and_constraints.reuse_original_audio}, "
+                    f"safety={','.join(fmt.rights_and_constraints.safety_rules)}"
                 ),
                 reason_for_retrieval=reason,
                 score=round(score, 2),

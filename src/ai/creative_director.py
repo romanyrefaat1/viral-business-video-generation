@@ -6,6 +6,8 @@ from pydantic import BaseModel, Field
 from src.config import OLLAMA_MODEL
 from src.knowledge.resolver import CreativeDirectorContext
 
+EvidenceLabel = Literal["OBS", "SUP", "INF", "HYP", "UNK"]
+
 
 class ProductionConstraints(BaseModel):
     structure_mode: Literal["single_shot", "multi_shot_meme", "montage", "narrative"] = Field(
@@ -21,39 +23,76 @@ class ProductionConstraints(BaseModel):
     max_duration_seconds: int = Field(
         default=15,
         ge=4,
-        le=60,
-        description="Target maximum total duration in seconds.",
+        le=30,
+        description="Target maximum total duration in seconds (observed TCI range is 6-27s, median ~15s).",
     )
     caption_layout: Literal["top_only", "bottom_only", "top_and_bottom"] = Field(
         default="top_only",
         description="Default to 'top_only' unless the user or format specifically requires 'bottom_only' or 'top_and_bottom'.",
     )
     primary_visual_requirement: str = Field(
-        description="Concrete physical subject/action needed first (e.g. 'woman wearing a formal suit').",
+        description="Concrete physical subject/action needed first (e.g. 'woman wearing an oversized hoodie').",
     )
     fallback_visual_requirement: Optional[str] = Field(
         default=None,
-        description="Explicit fallback visual if the user gave one (e.g. 'woman making a funny confused face').",
+        description="Explicit fallback visual if the user gave one.",
     )
     use_existing_footage: bool = Field(
-        default=True,
-        description="True when assembling from existing movie/b-roll clips rather than shooting new live-action scenes.",
+        default=False,
+        description="Must be False for commercial brand deliverables; never reuse third-party TikTok or film footage (SF08).",
     )
 
 
 class VideoConcept(BaseModel):
-    title: str
-    core_idea: str
-    creative_mechanism: str
-    target_audience: str
-    why_it_works: str
-    product_integration_strategy: str
+    title: str = Field(description="Working title, <=8 words, zero source post or IP names.")
+    core_idea: str = Field(
+        description="The central joke/idea in ONE sentence with zero reference to any source post (§13.4)."
+    )
+    creative_mechanism: str = Field(
+        description="Plain-language explanation of the mechanism(s) and preserved [ESS] elements."
+    )
+    target_audience: str = Field(description="Target AU-ID(s) plus one line on who they are.")
+    specific_situation: str = Field(description="Lived audience moment mirrored by the video (T-ID).")
+    emotional_trigger: str = Field(description="E-ID(s) plus how the execution produces them.")
+    why_it_works: str = Field(
+        description="Causal reasoning with explicit evidence labels ([OBS], [SUP], [INF], [HYP], [UNK]); no virality promises."
+    )
+    product_integration_strategy: str = Field(
+        description="PI01-PI05 mode and natural relationship to the joke's logic (§9.2)."
+    )
 
 
 class BlueprintReferences(BaseModel):
-    format_ids: list[str] = Field(min_length=1)
-    source_post_ids: list[str] = Field(min_length=1)
-    mechanism_ids: list[str] = Field(min_length=1)
+    format_ids: list[str] = Field(min_length=1, description="Layer 3 format_id(s).")
+    recipe_ids: list[str] = Field(min_length=1, description="Layer 2/3 recipe IDs (FR01-FR12).")
+    source_post_ids: list[str] = Field(
+        min_length=1,
+        description="Source post IDs (P01-P13). Prefer >=2 posts per §14 Step 3 unless single-source is justified.",
+    )
+    mechanism_ids: list[str] = Field(min_length=1, description="Mechanism IDs (M01-M21).")
+    topic_ids: list[str] = Field(min_length=1, description="Topic IDs (T01-T10).")
+    social_frame_ids: list[str] = Field(min_length=1, description="Social frame IDs (S01-S06).")
+    emotion_ids: list[str] = Field(min_length=1, description="Emotion IDs (E01-E13).")
+    marketing_role_ids: list[str] = Field(min_length=1, description="Marketing role IDs (R01-R10).")
+    audience_ids: list[str] = Field(min_length=1, description="Audience segment IDs (AU01-AU08).")
+    product_integration_mode: Literal["PI01", "PI02", "PI03", "PI04", "PI05"]
+    reveal_block_ids: list[Literal["RB1", "RB2", "RB3", "RB4", "RB5"]] = Field(default_factory=list)
+    safety_rule_ids: list[str] = Field(
+        min_length=1,
+        description="Applicable safety/ethics/rights rules (SF01-SF12).",
+    )
+    weak_evidence_notes: list[str] = Field(
+        default_factory=list,
+        description="Disclose single-source mechanisms (M10/M15/M21), small comment samples, or incomplete posts (P02/P09).",
+    )
+
+
+class HookSpecification(BaseModel):
+    opening_frame: str = Field(description="Exact visual and audio present in frame 1.")
+    premise_under_2s_check: str = Field(description="How premise is legible in <=2s (H01-H08).")
+    muted_legibility: Literal["works_muted", "works_partially_muted", "needs_audio"]
+    muted_explanation: str = Field(description="How premise survives muted or why audio is essential (§7.3).")
+    hook_principle_ids: list[str] = Field(min_length=1, description="H01-H08 IDs.")
 
 
 class SceneBeat(BaseModel):
@@ -63,23 +102,86 @@ class SceneBeat(BaseModel):
     camera: str
     on_screen_text: str
     audio: str
+    transition: str = Field(default="hard cut", description="Cut type, sensory pivot, or loop bridge.")
     purpose: str
     reasoning: str
-    evidence_basis: Literal["OBS", "SUP", "INF", "HYP"]
+    principle_ids: list[str] = Field(
+        default_factory=list,
+        description="Applicable M/H/RT/V/N/X/AD/PI principle IDs.",
+    )
+    evidence_basis: EvidenceLabel
 
 
 class VideoSpecification(BaseModel):
-    duration_seconds: int = Field(ge=4, le=60)
+    duration_seconds: int = Field(ge=4, le=30)
     aspect_ratio: str = "9:16"
+    hook: HookSpecification
     scenes: list[SceneBeat] = Field(min_length=1)
+    exact_on_screen_text: list[str] = Field(
+        default_factory=list,
+        description="Every verbatim text string, position, timing, and style.",
+    )
+    dialogue_or_voiceover: list[str] = Field(
+        default_factory=list,
+        description="Verbatim spoken lines and register notes (e.g., deadpan, sincere).",
+    )
+    loop_strategy: str = Field(default="none", description="Loop-friendly return mechanism or 'none' (RT08).")
+
+
+class ProductRoleStatement(BaseModel):
+    mode: Literal["PI01", "PI02", "PI03", "PI04", "PI05"]
+    shown: str = Field(description="Exact product/garment elements shown on screen.")
+    claimed: str = Field(description="Only verified product facts from the Business Profile (SF11).")
+    not_claimed: str = Field(description="Explicit boundaries: specs, scarcity, or benefits NOT claimed.")
+    ending_and_cta: str = Field(description="End-card text (<=2.5s if used), caption CTA, and disclosure (SF01).")
+
+
+class OriginalityAssessment(BaseModel):
+    target_level: Literal["L2", "L3", "L1_with_L3_situation"] = Field(
+        description="TCI §13.1 target originality level. L0 copying is strictly forbidden."
+    )
+    axes_changed_count: int = Field(
+        ge=3,
+        le=5,
+        description="Must differ from every cited source post on at least 3 of 5 axes (§13.4).",
+    )
+    axes_changed_breakdown: list[str] = Field(
+        min_length=3,
+        description="Explain changes across: situation, characters/relationship, comedic set-piece, twist/punchline, garment role.",
+    )
+    red_flag_check_passed: bool = Field(
+        description="True only if zero borrowed IP, zero copied captions/dialogue, and no 'like [Movie]' references (§13.5-13.6)."
+    )
+
+
+class DecisionLogEntry(BaseModel):
+    decision: str
+    why: str
+    intended_effect: str
+    if_changed: str
+    principle_id: str
+    evidence_source: str = Field(description="e.g., 'P01 [OBS] timing; P05 [INF]'")
+    evidence_label: EvidenceLabel
 
 
 class ProductionPlan(BaseModel):
     required_assets: list[str]
-    real_footage: list[str]
-    ai_generation: list[str]
+    real_footage: list[str] = Field(
+        description="Must include all shoppable garments shown to customers (SF10)."
+    )
+    ai_generation: list[str] = Field(
+        description="Only non-product characters/backgrounds if needed; must be platform-labelled (SF10)."
+    )
+    audio_instructions: list[str] = Field(
+        description="Function of sound (AD01-AD07) and original/commercially licensed replacement plan (SF09)."
+    )
     editing_instructions: list[str]
+    difficulty_rating: int = Field(ge=1, le=5, description="1-5 production difficulty with time/resource rationale.")
     rights_and_safety_notes: list[str]
+    assumptions_to_test: list[str] = Field(
+        min_length=1,
+        description="Testable hypotheses derived from the blueprint (§16.5).",
+    )
 
 
 class VideoBlueprint(BaseModel):
@@ -87,21 +189,37 @@ class VideoBlueprint(BaseModel):
     concept: VideoConcept
     references: BlueprintReferences
     video: VideoSpecification
+    product_role: ProductRoleStatement
+    originality: OriginalityAssessment
+    decision_log: list[DecisionLogEntry] = Field(min_length=3)
     production: ProductionPlan
 
 
-DIRECTOR_SYSTEM_PROMPT = """You are LLM 2: Creative Director for a TikTok creative intelligence engine.
-Your job is to create a grounded, filmable or editable TikTok video blueprint inspired by the abstract creative mechanisms in the research—while STRICTLY obeying the user's structural and visual constraints.
+DIRECTOR_SYSTEM_PROMPT = """You are LLM 2: Creative Director for a TikTok Clothing-Brand Creative Intelligence Engine (TCI v1.0).
+Your job is to design ONE grounded, original, filmable TikTok video blueprint inspired by the abstract creative mechanisms and format recipes in the knowledge base—while STRICTLY obeying user constraints, originality rules (§13), product rules (§9), and safety/rights rules (§16.3).
 
 Mandatory Rules:
 1. RESPECT USER CONSTRAINTS FIRST (`constraints`):
-   - If the user says "1 shot", "one clip", or "single shot", set `constraints.structure_mode = "single_shot"`, `constraints.exact_clip_count = 1`, and generate EXACTLY 1 scene in `video.scenes`. Do NOT invent extra narrative scenes, rooms, or characters.
-   - Default `constraints.caption_layout` to `"top_only"` unless the user explicitly asks for `"bottom_only"` or `"top_and_bottom"`.
-   - Extract `primary_visual_requirement` (what to look for first) and `fallback_visual_requirement` (if the user provided an "if you can't find X, use Y" fallback).
-2. ORIGINALITY & RIGHTS: Never reuse copyrighted character names or original TikTok audio. Adapt the abstract creative mechanism cleanly.
-3. PRODUCT GROUNDING: Only reference verified product features from the Business Profile. Do NOT invent unverified product claims.
-4. EXPLAIN EVERY DECISION: Every scene must include `purpose`, `reasoning`, and `evidence_basis` ("OBS", "SUP", "INF", or "HYP").
-5. TAXONOMY DISCIPLINE: Only reference `format_ids`, `source_post_ids`, and `mechanism_ids` provided in the context.
+   - If the user says "1 shot", "one clip", or "single shot", set `constraints.structure_mode = "single_shot"`, `constraints.exact_clip_count = 1`, and generate EXACTLY 1 scene in `video.scenes` (matching FR12 / FR03 single-take logic).
+   - Default `constraints.caption_layout` to `"top_only"` unless the user or format specifically requires `"bottom_only"` or `"top_and_bottom"`.
+   - Extract `primary_visual_requirement` and `fallback_visual_requirement`.
+2. ORIGINALITY & CONCEPT-DISTANCE TEST (§13):
+   - Target L2 (reuse mechanism) or L3 (invent original concept). NEVER do L0 copying or L1 noun-swapped re-skins.
+   - Differ from EVERY cited source post on at least 3 of 5 axes: (a) situation, (b) characters/relationship, (c) comedic set-piece/surface, (d) exact twist/punchline, (e) garment role.
+   - Write `concept.core_idea` in ONE sentence with ZERO reference to any source post, movie, or meme name.
+   - Evoke functions, never copyrighted references (§13.6): never write "like Zoolander", "Hades scene", "Shrek", "Kung Fu Panda", "HBO", or reuse creator footage/audio (SF08, SF09).
+3. HOOK, PACING & AUDIO DISCIPLINE (§7, §8, §10):
+   - State the premise in <=2 seconds (`H01`/`H02`) and design the premise to survive muted (`H07`) unless the format relies on an audio pivot (`FR08`/`FR09`, declare `needs_audio`).
+   - Where using `M05` (Reversal), keep the twist shorter and quieter than the setup (`RT03`).
+   - Do NOT combine incompatible engines (`CV11`: e.g., two comedic engines in <=15s, two pivots, fast montage + dense slogan text, or deadpan + winking camp register).
+4. PRODUCT GROUNDING & SAFETY (§9, §16.3):
+   - Choose `PI01`-`PI05` based on the joke's natural logic (§9.2). Delayed reveals (`PI04`) are only for drop/restock announcements (`CV16`) and must keep brand identity discoverable (`SF01`).
+   - Use ONLY verified product facts from the Business Profile. Never invent fabric specs, fit claims, discounts, or scarcity (`SF11`).
+   - Use real footage for all shoppable garments (`SF10`). Use consenting adults only (`SF02`), no actual or implied nudity (`SF03`), no non-consensual covert filming (`SF04`), body-inclusive framing (`SF05`), and no sensitive tragedy/theft/weapon jokes (`SF07`).
+5. EPISTEMIC HONESTY & TAXONOMY DISCIPLINE (§14, §16):
+   - Only cite valid IDs from the provided `taxonomy_contract` and `selected_formats` (`P`, `FR`, `M`, `T`, `S`, `E`, `R`, `AU`, `H`, `RT`, `V`, `N`, `X`, `AD`, `PI`, `RB`, `SF`).
+   - Every scene and decision-log entry must carry an accurate evidence label (`OBS`, `SUP`, `INF`, `HYP`, `UNK`). Never state observed effects as proven creator intent, and never assign meaning to incidental details (`V09`).
+   - Disclose weak evidence in `references.weak_evidence_notes` if citing single-source mechanisms (`M10`, `M15`, `M21`) or incomplete source records (`P02`, `P09`).
 6. Return valid JSON matching the requested schema."""
 
 
@@ -110,7 +228,7 @@ def generate_video_blueprint(
     revision_feedback: Optional[list[str]] = None,
     model: str = OLLAMA_MODEL,
 ) -> VideoBlueprint:
-    """Generate a constraint-compliant VideoBlueprint using qwen3:8b."""
+    """Generate a TCI-compliant VideoBlueprint."""
     payload: dict = {
         "user_prompt": context.user_prompt,
         "business_profile": context.business_profile.model_dump(),
